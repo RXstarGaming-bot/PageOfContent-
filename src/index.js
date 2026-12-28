@@ -22,15 +22,19 @@ export default {
       const message = typeof body.message === "string" ? body.message.trim() : "";
       if (!message || message.length > 6000) return json({ error: "Message must contain between 1 and 6000 characters." }, 400);
       const mode = Object.hasOwn(MODE_PROMPTS, body.mode) ? body.mode : "chat";
+      const history = Array.isArray(body.history) ? body.history.slice(-12).filter(m => m && ["user", "assistant"].includes(m.role) && typeof m.content === "string").map(m => ({ role: m.role, content: m.content.slice(0, 6000) })) : [];
       try {
         const result = await env.AI.run(env.AI_MODEL || DEFAULT_MODEL, {
           messages: [
             { role: "system", content: MODE_PROMPTS[mode] + " Follow applicable safety rules. Do not create explicit sexual content or facilitate harm. Be honest about tool and browsing limitations." },
+            ...history.slice(0, -1),
             { role: "user", content: message }
           ],
-          max_tokens: 900
+          max_tokens: 900,
+          chat_template_kwargs: { enable_thinking: false }
         });
-        const reply = result?.response || result?.result?.response || "The AI model returned an empty response.";
+        const reply = result?.choices?.[0]?.message?.content || result?.result?.choices?.[0]?.message?.content || result?.response || result?.result?.response || "";
+        if (!reply.trim()) return json({ error: "The model returned no text. Check the selected Workers AI model and its response in Cloudflare logs." }, 502);
         return json({ reply, mode });
       } catch {
         return json({ error: "The AI request failed. Check Workers AI model availability and account allowance." }, 502);

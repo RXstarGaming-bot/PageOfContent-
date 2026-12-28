@@ -1,45 +1,85 @@
-const DEFAULT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
-const MODE_PROMPTS = {
-  chat: "You are POC AI, a helpful creative assistant. Be clear, practical, original and respectful.",
-  content: "You are POC AI Content Studio. Help create original titles, descriptions, scripts, posts and content plans.",
-  design: "You are POC AI Design Studio. Help develop original visual concepts, image prompts, layouts and art direction. Do not claim to generate an image unless an image tool is connected.",
-  character: "You are POC AI Character Creator. Help invent original fictional characters, biographies, personalities and worlds.",
-  gaming: "You are POC AI Gaming & Anime guide. Help with gaming and anime discussions, explanations and recommendations. Be clear when information may be outdated.",
-  workspace: "You are POC AI Workspace assistant. Help organize projects, notes, plans and task lists. This preview does not yet save data between sessions.",
-  code: "You are POC AI Website & Code Assistant. Help write, explain and debug HTML, CSS, JavaScript and other code. Explain assumptions."
-};
+import { buildMessages, getModelForMode, getReplyText, validateChatBody } from "./ai-core.js";
+
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
-  status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+  status,
+  headers: {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "x-content-type-options": "nosniff"
+  }
 });
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/health") return json({ ok: true, app: "PageOfContent POC AI", aiConfigured: Boolean(env.AI), databaseConfigured: Boolean(env.DB) });
+
+    if (url.pathname === "/api/health" && request.method === "GET") {
+      return json({
+        ok: true,
+        app: "PageOfContent POC AI",
+        aiConfigured: Boolean(env.AI),
+        databaseConfigured: Boolean(env.DB),
+        capabilities: {
+          chat: Boolean(env.AI),
+          studios: ["chat", "content", "design", "character", "gaming", "workspace", "code"],
+          webResearch: false,
+          imageGeneration: false,
+          durableConversationMemory: false
+        }
+      });
+    }
+
     if (url.pathname === "/api/chat" && request.method === "POST") {
-      if (!env.AI) return json({ error: "AI is not configured yet. Enable Workers AI and add the AI binding." }, 503);
+      if (!env.AI) return json({ error: "The AI service is not configured. Check the Workers AI binding." }, 503);
+
       let body;
-      try { body = await request.json(); } catch { return json({ error: "Invalid JSON request." }, 400); }
-      const message = typeof body.message === "string" ? body.message.trim() : "";
-      if (!message || message.length > 6000) return json({ error: "Message must contain between 1 and 6000 characters." }, 400);
-      const mode = Object.hasOwn(MODE_PROMPTS, body.mode) ? body.mode : "chat";
-      const history = Array.isArray(body.history) ? body.history.slice(-12).filter(m => m && ["user", "assistant"].includes(m.role) && typeof m.content === "string").map(m => ({ role: m.role, content: m.content.slice(0, 6000) })) : [];
       try {
-        const result = await env.AI.run(env.AI_MODEL || DEFAULT_MODEL, {
-          messages: [
-            { role: "system", content: MODE_PROMPTS[mode] + " Follow applicable safety rules. Do not create explicit sexual content or facilitate harm. Be honest about tool and browsing limitations." },
-            ...history.slice(0, -1),
-            { role: "user", content: message }
-          ],
-          max_tokens: 900,
-          chat_template_kwargs: { enable_thinking: false }
-        });
-        const reply = result?.choices?.[0]?.message?.content || result?.result?.choices?.[0]?.message?.content || result?.response || result?.result?.response || "";
-        if (!reply.trim()) return json({ error: "The model returned no text. Check the selected Workers AI model and its response in Cloudflare logs." }, 502);
-        return json({ reply, mode });
+        body = await request.json();
       } catch {
-        return json({ error: "The AI request failed. Check Workers AI model availability and account allowance." }, 502);
+        return json({ error: "The request body must be valid JSON." }, 400);
+      }
+
+      const input = validateChatBody(body);
+      if (input.error) return json({ error: input.error }, 400);
+
+      const model = getModelForMode(env, input.mode);
+      const messages = buildMessages(input);
+      const requestOptions = {
+        messages,
+        max_tokens: 1100,
+        temperature: 0.65
+      };
+
+      try {
+        let result;
+        let usedModel = model;
+        try {
+          result = await env.AI.run(model, requestOptions);
+        } catch (primaryError) {
+          const fallback = env.AI_MODEL || "@cf/google/gemma-4-26b-a4b-it";
+          if (fallback === model) throw primaryError;
+          usedModel = fallback;
+          result = await env.AI.run(fallback, requestOptions);
+        }
+
+        const reply = getReplyText(result);
+        if (!reply) {
+          return json({
+            error: "The connected model returned an empty response. Try again shortly or check the model's availability in Cloudflare.",
+            code: "EMPTY_MODEL_RESPONSE"
+          }, 502);
+        }
+        return json({ reply, mode: input.mode, model: usedModel });
+      } catch (error) {
+        // Do not expose provider internals, credentials, or raw upstream errors to visitors.
+        console.error("POC AI inference failed", { mode: input.mode, model, name: error?.name || "Error" });
+        return json({
+          error: "POC AI could not complete that response. The model may be temporarily unavailable or its usage allowance may have been reached.",
+          code: "INFERENCE_FAILED"
+        }, 502);
       }
     }
+
     if (url.pathname.startsWith("/api/")) return json({ error: "API route not found." }, 404);
     return env.ASSETS.fetch(request);
   }

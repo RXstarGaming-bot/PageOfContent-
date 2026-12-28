@@ -1,4 +1,4 @@
-const BLOCKED_IMAGE_INTENT = /\b(?:porn(?:ography)?|xxx|rule\s*34|rule34|nsfw|nudes?|naked|nudity|topless|sex(?:ual)?\s*(?:act|scene|content|pose|position|image|photo|video)?|erotic|fetish|genitals?|penis|vagina|breasts?|nipples?|blow\s*job|oral\s+sex|masturbat(?:e|ion)|orgasm|hentai|explicit)\b/i;
+const BLOCKED_IMAGE_INTENT = /\b(?:porn(?:ography)?|xxx|rule\s*34|rule34|nsfw|nudes?|naked|nudity|topless|sexy|seductive|lewd|pin[- ]?up|lingerie|underwear|sex(?:ual)?\s*(?:act|scene|content|pose|position|image|photo|video)?|erotic|fetish|genitals?|penis|vagina|breasts?|nipples?|blow\s*job|oral\s+sex|masturbat(?:e|ion)|orgasm|hentai|explicit)\b/i;
 
 export function validateImagePrompt(value) {
   const prompt = typeof value === "string" ? value.trim() : "";

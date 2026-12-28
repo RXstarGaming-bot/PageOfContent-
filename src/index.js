@@ -1,4 +1,5 @@
 import { buildMessages, getModelForMode, getReplyText, shouldSearchWeb, validateChatBody } from "./ai-core.js";
+import { IMAGE_MODEL, validateImagePrompt } from "./image-core.js";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
@@ -91,10 +92,55 @@ export default {
           studios: ["chat", "content", "design", "character", "gaming", "workspace", "code"],
           webResearch: webSearchIsEnabled(env),
           webSearchProvider: webSearchIsEnabled(env) ? (env.WEB_SEARCH_PROVIDER || "ceramic") : null,
-          imageGeneration: false,
+          imageGeneration: Boolean(env.AI) && env.IMAGE_GENERATION_ENABLED === "true",
+          imageModel: env.IMAGE_GENERATION_ENABLED === "true" ? IMAGE_MODEL : null,
           durableConversationMemory: false
         }
       });
+    }
+
+    if (url.pathname === "/api/image" && request.method === "POST") {
+      if (env.IMAGE_GENERATION_ENABLED !== "true") {
+        return json({ error: "POCai Image Creation is installed but disabled until its usage and billing settings are reviewed.", code: "IMAGE_GENERATION_DISABLED" }, 503);
+      }
+      if (!env.AI) return json({ error: "The Workers AI binding is not configured.", code: "AI_UNAVAILABLE" }, 503);
+
+      const protection = await checkChatRateLimit(request, env);
+      if (protection.response) return protection.response;
+
+      const contentType = request.headers.get("content-type") || "";
+      if (!contentType.toLowerCase().includes("application/json")) {
+        return json({ error: "Send the request as application/json." }, 415);
+      }
+      const declaredLength = Number(request.headers.get("content-length") || 0);
+      if (declaredLength > 8192) return json({ error: "The image request is too large." }, 413);
+
+      let body;
+      try {
+        const raw = await request.text();
+        if (new TextEncoder().encode(raw).byteLength > 8192) return json({ error: "The image request is too large." }, 413);
+        body = JSON.parse(raw);
+      } catch {
+        return json({ error: "Send a valid JSON request." }, 400);
+      }
+
+      const input = validateImagePrompt(body?.prompt);
+      if (input.error) return json({ error: input.error, code: "IMAGE_PROMPT_REJECTED" }, 400);
+
+      try {
+        const result = await env.AI.run(IMAGE_MODEL, {
+          prompt: input.prompt,
+          steps: 4,
+          seed: Math.floor(Math.random() * 2147483647)
+        });
+        if (typeof result?.image !== "string" || !result.image) {
+          return json({ error: "The image model returned no image. Please try again.", code: "EMPTY_IMAGE_RESPONSE" }, 502);
+        }
+        return json({ image: result.image, mimeType: "image/jpeg", model: IMAGE_MODEL });
+      } catch (error) {
+        console.error("POCai image generation failed", { name: error?.name || "Error" });
+        return json({ error: "Image generation is temporarily unavailable or the account's Workers AI allowance has been reached.", code: "IMAGE_GENERATION_FAILED" }, 502);
+      }
     }
 
     if (url.pathname === "/api/chat" && request.method === "POST") {

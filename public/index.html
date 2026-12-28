@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><meta name="description" content="PageOfContent — POC AI creative workspace">
+<title>PageOfContent — POC AI</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#111;--panel2:#171717;--line:#292929;--muted:#969696;--text:#f5f5f5;--accent:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{border-right:1px solid var(--line);padding:22px 14px;background:#0c0c0c;display:flex;flex-direction:column;gap:22px}.brand{padding:4px 10px 18px}.brand b{font-size:19px;letter-spacing:-.7px}.brand span{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:4px}.nav-label{color:#777;font-size:10px;letter-spacing:1.7px;padding:0 10px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#bbb;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer}.nav button:hover,.nav button.active{background:#202020;color:white}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:16px 10px;color:var(--muted);font-size:12px}.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.top small{color:var(--muted)}.pill{border:1px solid #333;border-radius:30px;padding:6px 11px;color:#ccc;font-size:11px}.content{width:min(900px,100%);margin:0 auto;padding:44px 28px;flex:1}.eyebrow{color:#999;font-size:11px;letter-spacing:2px;text-transform:uppercase}.welcome h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;line-height:1.08;margin:12px 0}.welcome p{color:var(--muted);max-width:580px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:30px 0}.card{border:1px solid var(--line);background:linear-gradient(145deg,#151515,#0e0e0e);border-radius:13px;padding:18px;min-height:116px}.card b{display:block;margin:8px 0 4px}.card p{margin:0;color:var(--muted);font-size:13px}.chat{border:1px solid var(--line);border-radius:14px;background:#101010;overflow:hidden}.messages{padding:18px;min-height:145px;max-height:42vh;overflow:auto;display:grid;gap:13px}.msg{max-width:85%;padding:12px 14px;border-radius:12px;background:#1c1c1c;white-space:pre-wrap}.msg.user{justify-self:end;background:#eee;color:#111}.composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:10px}.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:140px;background:#171717;border:1px solid #333;border-radius:10px;color:white;padding:12px;outline:none}.send{border:0;background:white;color:#111;font-weight:700;border-radius:10px;padding:0 18px;cursor:pointer}.send:disabled{opacity:.5}.note{color:#777;font-size:11px;margin:10px 3px}.panel{border:1px solid var(--line);border-radius:14px;padding:22px;background:#111}.panel h2{margin-top:0}.panel p{color:var(--muted)}.hidden{display:none!important}
+@media(max-width:720px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:2;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:8px}.brand{padding:3px 7px 8px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:8px 10px;font-size:12px}.top{height:52px;padding:0 16px}.content{padding:28px 16px}.cards{grid-template-columns:1fr}.messages{max-height:48vh}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="brand"><b>PageOfContent</b><span>POC AI · CREATIVE INTELLIGENCE</span></div>
+<div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav">
+<button class="active" data-page="chat">✳ AI Chat</button><button data-page="content">▤ Content Studio</button><button data-page="design">▧ Image & Design</button><button data-page="character">◇ Character Creator</button><button data-page="gaming">▣ Gaming & Anime</button><button data-page="workspace">▦ Personal Workspace</button><button data-page="code">⌘ Website & Code</button>
+</nav></div>
+<div class="side-foot">Independent project · RXstarGaming ecosystem<br>Original content. Respectful and safe use.</div>
+</aside>
+<main class="main">
+<header class="top"><small id="crumb">AI Chat / Assistant</small><span class="pill">PREVIEW BUILD</span></header>
+<section class="content">
+<div class="welcome" id="welcome"><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Make something<br>worth sharing.</h1><p>One workspace for ideas, content, design, characters, gaming and code. Start with a prompt or choose a studio.</p></div>
+<div class="cards" id="cards">
+<div class="card"><span>✍</span><b>Shape an idea</b><p>Turn a rough thought into a clear plan, post or script.</p></div>
+<div class="card"><span>✧</span><b>Explore a visual</b><p>Develop original image concepts and creative direction.</p></div>
+<div class="card"><span>◇</span><b>Build a character</b><p>Create original fictional characters and worlds.</p></div>
+<div class="card"><span>⌘</span><b>Make a website</b><p>Plan, write and troubleshoot your next web project.</p></div>
+</div>
+<div class="chat">
+<div class="messages" id="messages"><div class="msg">Hey! I'm POC AI. Tell me what you're working on, and I'll help you develop it.</div></div>
+<form class="composer" id="form"><textarea id="prompt" placeholder="Message POC AI…" maxlength="6000" required></textarea><button class="send" id="send">Send ↗</button></form>
+</div>
+<div class="note">AI responses can be inaccurate. Don't share passwords, payment details or sensitive personal information.</div>
+</section>
+</main>
+</div>
+<script>
+const labels={chat:"AI Chat",content:"Content Studio",design:"Image & Design Studio",character:"Character Creator",gaming:"Gaming & Anime Hub",workspace:"Personal AI Workspace",code:"Website & Code Assistant"};
+const prompts={chat:"You are POC AI, a helpful creative assistant. Be clear, practical, original and respectful.",content:"You are POC AI Content Studio. Help create original titles, descriptions, scripts, posts and content plans.",design:"You are POC AI Design Studio. Help develop original visual concepts, image prompts, layouts and art direction. Do not claim to generate an image unless an image tool is connected.",character:"You are POC AI Character Creator. Help invent original fictional characters, biographies, personalities and worlds.",gaming:"You are POC AI Gaming & Anime guide. Help with gaming and anime discussions, explanations and recommendations. Be clear when information may be outdated.",workspace:"You are POC AI Workspace assistant. Help organize projects, notes, plans and task lists. This preview does not yet save data between sessions.",code:"You are POC AI Website & Code Assistant. Help write, explain and debug HTML, CSS, JavaScript and other code. Explain assumptions."};
+let mode="chat";
+const messages=document.querySelector("#messages"),promptBox=document.querySelector("#prompt"),send=document.querySelector("#send");
+document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;mode=b.dataset.page;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelector("#crumb").textContent=labels[mode]+" / POC AI";document.querySelector("#welcome h1").textContent=labels[mode];document.querySelector("#welcome p").textContent="A focused workspace for "+labels[mode].toLowerCase()+". Ask POC AI to help you get started.";document.querySelector("#cards").classList.toggle("hidden",mode!=="chat");messages.innerHTML='<div class="msg">You are now in '+labels[mode]+'. What would you like to create?</div>';});
+function add(text,who){const el=document.createElement("div");el.className="msg "+who;el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el;}
+document.querySelector("#form").addEventListener("submit",async e=>{e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");promptBox.value="";send.disabled=true;const wait=add("Thinking…","");try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,system:prompts[mode]})});const data=await r.json();wait.textContent=data.reply||data.error||"No response returned."; }catch(err){wait.textContent="Couldn't reach the AI service. Check that the Worker AI binding is configured and try again.";}finally{send.disabled=false;promptBox.focus();}});
+</script>
+</body></html>

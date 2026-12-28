@@ -285,7 +285,7 @@ body[data-theme="light"] .engine-tag{color:#51447d}
 .addons-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .addons-heading h3{margin:5px 0;font-size:clamp(20px,3vw,26px);letter-spacing:-.6px}
 .addons-heading .studio-copy{max-width:600px}
-.addon-launch{align-self:flex-start;margin-top:8px;padding:8px 11px;border:1px solid #65558f;border-radius:10px;background:linear-gradient(110deg,#6d5bd0,#327f9b);color:#fff;font:600 11px inherit;cursor:pointer;transition:transform .18s,filter .18s}
+.addon-launch{align-self:flex-start;margin-top:8px;padding:8px 11px;border:1px solid #65558f;border-radius:10px;background:linear-gradient(110deg,#6d5bd0,#327f9b);color:#fff;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:transform .18s,filter .18s}
 .addon-launch:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .addon-launch:focus-visible{outline:2px solid #8de7ef;outline-offset:3px}
 @media(max-width:620px){.addons-library{padding:14px}.addons-library .engine-grid{grid-template-columns:1fr}.addons-heading{display:block}}
@@ -443,6 +443,12 @@ function setMode(next){
 }
 document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;setMode(b.dataset.page);closeDrawer();});
 document.querySelector("#modeSelect").addEventListener("change",e=>setMode(e.target.value));
+document.querySelector("#addonsLibrary").addEventListener("click",e=>{
+ const launch=e.target.closest("[data-launch-mode]");
+ if(launch){setMode(launch.dataset.launchMode);closeDrawer();return;}
+ const action=e.target.closest("[data-addon-action]");
+ if(action?.dataset.addonAction==="theme")document.querySelector("#themeToggle").click();
+});
 function add(text,who){
  const el=document.createElement("div");el.className="msg "+who;el.textContent=text;messages.append(el);
  if(who==="assistant"){

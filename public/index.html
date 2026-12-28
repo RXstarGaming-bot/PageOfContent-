@@ -63,12 +63,22 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 @keyframes repocaiGlow{0%,100%{background-position:0 0,0% 50%;box-shadow:0 0 0 #9b8cff00}50%{background-position:0 0,100% 50%;box-shadow:0 0 18px #9b8cff22}}
 @media(prefers-reduced-motion:reduce){.nav button.repocai-btn{animation:none}}
 
+
+/* Animated POCai wordmark */
+.brand{position:relative}
+.brand-logo{display:inline-block;font-size:23px!important;letter-spacing:-1.1px!important;font-weight:850;line-height:1.1;background:linear-gradient(105deg,#fff 0%,#c9baff 25%,#7ce7f1 48%,#e2b7ff 70%,#fff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brandShimmer 7s ease-in-out infinite,brandFloat 5s ease-in-out infinite;filter:drop-shadow(0 0 9px #a78bfa35)}
+.brand-logo span{display:inline!important;color:inherit!important;font:inherit!important;letter-spacing:inherit!important;margin:0!important}
+.brand-subtitle{display:block;color:#92909f!important;font-size:10px!important;letter-spacing:2.2px!important;margin-top:5px!important;text-transform:uppercase}
+@keyframes brandShimmer{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@keyframes brandFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.brand-logo{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
-<div class="brand"><b>PageOfContent</b><span>POC AI · CREATIVE INTELLIGENCE</span></div>
+<div class="brand"><b class="brand-logo">POC<span>ai</span></b><span class="brand-subtitle">PageOfContent</span></div>
 <div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav" aria-label="Choose an AI studio">
 <button class="mode-btn active" data-page="chat" aria-pressed="true"><span class="mode-icon">✳</span><span class="mode-label">AI Chat</span></button>
 <button class="mode-btn" data-page="content" aria-pressed="false"><span class="mode-icon">◆</span><span class="mode-label">Content</span></button>

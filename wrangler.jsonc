@@ -30,6 +30,7 @@
   "vars": {
     "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
     "WEB_SEARCH_ENABLED": "false",
+    "IMAGE_GENERATION_ENABLED": "false",
     "WEB_SEARCH_PROVIDER": "ceramic",
     "AI_GATEWAY_ID": "default"
   }

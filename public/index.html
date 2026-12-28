@@ -144,6 +144,58 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 @media(prefers-reduced-motion:reduce){.msg,.tool-pop.open,.side{animation:none;transition:none}}
 
 .side-section{display:grid;gap:5px}.side-action,.side-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#c9c6d4;text-decoration:none;text-align:left;font-size:12px;cursor:pointer}.side-action:hover,.side-link:hover{background:#211e2d;border-color:#383148;color:#fff}.history-list{display:grid;gap:4px;max-height:220px;overflow:auto}.history-empty{padding:7px 12px;color:#777;font-size:11px}.history-item{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border:0;border-radius:8px;padding:8px 12px;background:#15141b;color:#aaa;font-size:11px;cursor:pointer}.history-item.active,.history-item:hover{background:#29243a;color:#fff}.blockchain-action{border-color:#353047;background:linear-gradient(100deg,#1a1725,#121b20)}.info-overlay{display:none;position:fixed;inset:0;z-index:70;background:#000a;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center}.info-overlay.open{display:flex}.info-card{width:min(540px,100%);max-height:82dvh;overflow:auto;border:1px solid #49415f;border-radius:20px;background:#15141d;padding:22px;box-shadow:0 20px 80px #000a}.info-card h2{margin:0 0 8px;background:linear-gradient(100deg,#c7b6ff,#79e5e8);background-clip:text;-webkit-background-clip:text;color:transparent}.info-card p{color:#b7b3c2;font-size:13px;line-height:1.65}.info-close{float:right;border:1px solid #464052;border-radius:10px;background:#211e2a;color:#fff;padding:7px 10px;cursor:pointer}.info-card a{color:#b9a8ff}@media(max-width:720px){.side{overflow-y:auto;gap:14px}.history-list{max-height:150px}.side-foot{display:block}}
+
+/* POCai appearance controls and accessible theme system */
+.appearance-controls{display:flex;align-items:center;gap:7px}
+.appearance-btn{height:34px;padding:0 10px;border:1px solid #393548;border-radius:12px;background:linear-gradient(135deg,#211d2d,#151821);color:#e8e3fa;font-size:11px;font-weight:650;cursor:pointer;transition:transform .18s ease,border-color .2s ease,background .2s ease}
+.appearance-btn:hover{transform:translateY(-1px);border-color:#8f7bd0}
+.appearance-btn:focus-visible,.nav button:focus-visible,.suggestion:focus-visible{outline:2px solid #9d8aff;outline-offset:3px}
+.shape-btn{min-width:92px}
+body{transition:background-color .24s ease,color .24s ease}
+body[data-shape="soft"]{--shape-card:9px;--shape-control:8px;--shape-bubble:10px}
+body[data-shape="rounded"]{--shape-card:17px;--shape-control:14px;--shape-bubble:19px}
+body[data-shape="sharp"]{--shape-card:5px;--shape-control:5px;--shape-bubble:7px}
+body[data-shape] .card,body[data-shape] .panel,body[data-shape] .chat{border-radius:var(--shape-card)}
+body[data-shape] .appearance-btn,body[data-shape] .tool-btn,body[data-shape] .mode-select,body[data-shape] .send,body[data-shape] .poc-plus,body[data-shape] .composer textarea,body[data-shape] .suggestion{border-radius:var(--shape-control)}
+body[data-shape] .msg{border-radius:var(--shape-bubble)}
+body[data-shape] .nav button.mode-btn{border-radius:var(--shape-card)}
+body[data-theme="light"]{color-scheme:light;--bg:#f4f5fa;--panel:#fff;--panel2:#eef0f7;--line:#dfe1eb;--muted:#666b7b;--text:#202231;--accent:#6654c7;background:#f4f5fa;color:#202231}
+body[data-theme="light"] .side{background:#fff;border-color:#e0e2ec}
+body[data-theme="light"] .top{border-color:#e0e2ec;background:#fafaff}
+body[data-theme="light"] .nav button.mode-btn{background:linear-gradient(145deg,#fff,#f0f1f8);border-color:#e0e2ec;color:#45485a}
+body[data-theme="light"] .nav button.mode-btn:hover{background:#eeedfa;border-color:#bcb3e8}
+body[data-theme="light"] .nav button.mode-btn.active{color:#28213e;background:linear-gradient(145deg,#eee9ff,#f7fbff);border-color:var(--mode)}
+body[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#f0f2f9);border-color:#e0e2ec}
+body[data-theme="light"] .chat{background:#fff;border-color:#dfe1eb}
+body[data-theme="light"] .agentbar{background:radial-gradient(ellipse at 12% 50%,#e8e4fa 0,transparent 55%),#f4f3fa;border-color:#e1deeb}
+body[data-theme="light"] .agent-title{color:#55449b}
+body[data-theme="light"] .agent-status,body[data-theme="light"] .welcome p,body[data-theme="light"] .card p{color:#666b7b}
+body[data-theme="light"] .msg.assistant{background:linear-gradient(135deg,#f4f2fb,#fff);border-color:#e1deeb;color:#262437}
+body[data-theme="light"] .msg.user{background:linear-gradient(135deg,#e6e1ff,#dff7f5);color:#211d35}
+body[data-theme="light"] .composer{background:#fff;border-color:#e0e2ec}
+body[data-theme="light"] .composer textarea{background:#f8f8fc;border-color:#d9dbe7;color:#202231}
+body[data-theme="light"] .tool-btn,body[data-theme="light"] .mode-select,body[data-theme="light"] .suggestion,body[data-theme="light"] .reaction{background:#f0eff8;border-color:#dcd9e9;color:#39334f}
+body[data-theme="light"] .tool-pop{background:#fff;border-color:#dcd9e9;box-shadow:0 14px 40px #25204422}
+body[data-theme="light"] .tool-pop button{color:#39334f}
+body[data-theme="light"] .tool-pop button:hover{background:#f0eff8}
+body[data-theme="light"] .side-action,body[data-theme="light"] .side-link{color:#454356}
+body[data-theme="light"] .side-action:hover,body[data-theme="light"] .side-link:hover{background:#f0eff8;border-color:#ded9ef;color:#211d35}
+body[data-theme="light"] .history-item{background:#f2f2f8;color:#56566a}
+body[data-theme="light"] .history-item.active,body[data-theme="light"] .history-item:hover{background:#e9e4fa;color:#29213f}
+body[data-theme="light"] .info-card{background:#fff;border-color:#dcd9e9}
+body[data-theme="light"] .info-card p{color:#56566a}
+body[data-theme="light"] .info-close{background:#f0eff8;color:#29213f;border-color:#dcd9e9}
+body[data-theme="light"] .note{color:#6b6e7c}
+body[data-theme="light"] .pill{color:#55576a;border-color:#d7d9e4}
+body[data-theme="light"] .mobilebar{background:#fff;border-color:#e0e2ec}
+body[data-theme="light"] .mobilebar button:not(.mobile-brand){background:#f4f3fa;color:#353047;border-color:#dedbea}
+body[data-theme="light"] .side{box-shadow:20px 0 55px #25204422}
+@media(max-width:720px){
+ .appearance-controls{gap:5px}.appearance-btn{height:30px;padding:0 7px;font-size:10px}.shape-btn{min-width:0}
+ body[data-theme="light"] .composer{background:linear-gradient(180deg,#ffffffed,#f7f7fc)}
+}
+@media(prefers-reduced-motion:reduce){body,.appearance-btn{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -172,7 +224,7 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 <div class="mobile-brand">POCai</div>
 <button type="button" class="relink" id="reLink">▶ rePOCai</button>
 </div>
-<header class="top"><small id="crumb">AI Chat / Assistant</small><span class="pill">PREVIEW BUILD</span></header>
+<header class="top"><small id="crumb">AI Chat / Assistant</small><div class="appearance-controls"><button type="button" class="appearance-btn" id="themeToggle" aria-label="Switch to light appearance" title="Switch appearance">☀ Light</button><button type="button" class="appearance-btn shape-btn" id="shapeToggle" title="Change interface shape" aria-label="Change interface shape">◒ Rounded</button><span class="pill">PREVIEW BUILD</span></div></header>
 <section class="content">
 <div class="welcome" id="welcome"><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Hi there.<br>What should we <em>dive into?</em></h1><p>One intelligence. Many ways to create.</p>
 <div class="suggestions" id="suggestions">
@@ -213,6 +265,15 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 </div>
 <script>
 const labels={chat:"AI Chat",content:"Content Studio",design:"Image & Design Studio",character:"Character Creator",gaming:"Gaming & Anime Hub",workspace:"Personal AI Workspace",code:"Website & Code Assistant"};
+const modeQuickStarts={
+ chat:["✦ Explain a tricky topic simply","Explain a topic step by step, with a clear example."],
+ content:["◆ Turn an idea into a post","Help me turn a rough idea into an original, engaging post."],
+ design:["✧ Build a visual direction","Create a visual concept with palette, composition and style."],
+ character:["◇ Create a character profile","Help me create an original character with a backstory and personality."],
+ gaming:["▣ Design a game concept","Help me design an original game loop, world and player goal."],
+ workspace:["▦ Organize my project","Help me organize a project into priorities and manageable tasks."],
+ code:["⌘ Build a small feature","Help me plan and implement a small, responsive website feature."]
+};
 let mode="chat";
 const messages=document.querySelector("#messages"),promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),agentbar=document.querySelector("#agentbar"),agentstatus=document.querySelector("#agentstatus");
 let history=[];
@@ -232,6 +293,7 @@ function setMode(next){
  document.querySelector("#crumb").textContent=labels[mode]+" / POC AI";
  document.querySelector("#welcome h1").innerHTML=labels[mode]+"<br><em>What shall we create?</em>";
  document.querySelector("#welcome p").textContent="A focused space for "+labels[mode].toLowerCase()+". Let's make something useful.";
+ renderModeSuggestions();
  history.length=0;messages.innerHTML="";add("You're now in "+labels[mode]+". What would you like to work on?","assistant");
 }
 document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;setMode(b.dataset.page);closeDrawer();});
@@ -253,7 +315,14 @@ document.querySelector("#form").addEventListener("submit",async e=>{
  catch(err){wait.firstChild.textContent="I couldn't reach a working AI response: "+err.message;}
  finally{if(agentbar){agentbar.classList.remove("thinking");agentstatus.textContent="Online · Ready to assist";}send.disabled=false;promptBox.focus();}
 });
-document.querySelectorAll(".suggestion").forEach(b=>b.addEventListener("click",()=>{promptBox.value=b.dataset.prompt;promptBox.focus();}));
+function renderModeSuggestions(){
+ const host=document.querySelector("#suggestions");
+ const item=modeQuickStarts[mode]||modeQuickStarts.chat;
+ host.innerHTML="";
+ const b=document.createElement("button");b.type="button";b.className="suggestion";b.dataset.prompt=item[1];b.textContent=item[0];host.append(b);
+ const second=document.createElement("button");second.type="button";second.className="suggestion";second.dataset.prompt="Give me three practical ways to improve this idea: ";second.textContent="✧ Improve an idea";host.append(second);
+}
+document.querySelector("#suggestions").addEventListener("click",e=>{const b=e.target.closest(".suggestion");if(!b)return;promptBox.value=b.dataset.prompt;promptBox.focus();});
 const plusMenu=document.querySelector("#plusMenu");
 document.querySelector("#plusToggle").addEventListener("click",()=>plusMenu.classList.toggle("open"));
 plusMenu.addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(!b)return;const templates={idea:"Help me brainstorm five original ideas for ",plan:"Create a practical step-by-step plan for ",summarize:"Please summarize this text: "};if(templates[b.dataset.action]){promptBox.value=templates[b.dataset.action];promptBox.focus();}else{alert("File attachments are planned for a future POC AI update.");}plusMenu.classList.remove("open");});
@@ -269,6 +338,41 @@ document.querySelector("#infoClose").addEventListener("click",()=>document.query
 document.querySelector("#infoOverlay").addEventListener("click",e=>{if(e.target.id==="infoOverlay")e.currentTarget.classList.remove("open")});
 document.querySelector("#blockchainBtn").addEventListener("click",()=>alert("POCai Blockchain is a future concept. No wallet, exchange or crypto transactions are available."));
 renderHistory();
+
+/* Local appearance preferences: no account data or external requests */
+const appearanceKey="pocai_appearance_v1";
+const shapeNames=["soft","rounded","sharp"];
+const shapeLabels={soft:"◌ Soft",rounded:"◒ Rounded",sharp:"▱ Sharp"};
+function loadAppearance(){
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(appearanceKey)||"{}")}catch(e){}
+ const theme=saved.theme==="light"?"light":"dark";
+ const shape=shapeNames.includes(saved.shape)?saved.shape:"rounded";
+ document.body.dataset.theme=theme;
+ document.body.dataset.shape=shape;
+ updateAppearanceButtons();
+}
+function saveAppearance(){
+ try{localStorage.setItem(appearanceKey,JSON.stringify({theme:document.body.dataset.theme,shape:document.body.dataset.shape}))}catch(e){}
+}
+function updateAppearanceButtons(){
+ const theme=document.body.dataset.theme||"dark";
+ const themeButton=document.querySelector("#themeToggle");
+ const shapeButton=document.querySelector("#shapeToggle");
+ if(themeButton){themeButton.textContent=theme==="dark"?"☀ Light":"☾ Dark";themeButton.setAttribute("aria-label","Switch to "+(theme==="dark"?"light":"dark")+" appearance");}
+ if(shapeButton){const shape=document.body.dataset.shape||"rounded";shapeButton.textContent=shapeLabels[shape];shapeButton.setAttribute("aria-label","Interface shape: "+shape+". Change shape.");}
+}
+document.querySelector("#themeToggle").addEventListener("click",()=>{
+ document.body.dataset.theme=document.body.dataset.theme==="dark"?"light":"dark";
+ saveAppearance();updateAppearanceButtons();
+});
+document.querySelector("#shapeToggle").addEventListener("click",()=>{
+ const current=shapeNames.indexOf(document.body.dataset.shape||"rounded");
+ document.body.dataset.shape=shapeNames[(current+1)%shapeNames.length];
+ saveAppearance();updateAppearanceButtons();
+});
+loadAppearance();
+
 document.addEventListener("click",e=>{if(!e.target.closest(".tool-wrap"))plusMenu.classList.remove("open");});
 </script>
 </body></html>

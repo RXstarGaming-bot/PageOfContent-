@@ -73,6 +73,76 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 @keyframes brandFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.brand-logo{animation:none}}
 
+
+/* POCai conversational shell */
+:root{--violet:#a78bfa;--cyan:#68e2e5;--pink:#ef9bd8}
+.mobilebar{display:none}
+.mobilebar button,.tool-btn{border:1px solid #30303a;background:#17171f;color:#f5f4ff;border-radius:15px;min-width:42px;height:42px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.mobilebar button:active,.tool-btn:active{transform:scale(.96)}
+.mobilebar .mobile-brand{border:0;background:none;display:block;height:auto;font-weight:850;font-size:22px;letter-spacing:-1px;background-image:linear-gradient(100deg,#fff,#bbaaff,#77e4eb,#f3a5dc);background-clip:text;-webkit-background-clip:text;color:transparent}
+.mobilebar .relink{font-size:10px;letter-spacing:.4px;padding:0 10px;border-color:#6350a2;background:linear-gradient(130deg,#241b3d,#142b36);white-space:nowrap}
+.drawer-shade{display:none}
+.composer{align-items:flex-end}
+.composer-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-wrap{position:relative}
+.tool-pop{display:none;position:absolute;bottom:52px;left:0;z-index:20;min-width:190px;padding:8px;border:1px solid #343444;border-radius:15px;background:#171720;box-shadow:0 14px 40px #0009}
+.tool-pop.open{display:grid;gap:5px;animation:popIn .16s ease-out}
+.tool-pop button{background:transparent;color:#eee;border:0;text-align:left;border-radius:9px;padding:10px;cursor:pointer}
+.tool-pop button:hover{background:#29283a}
+.mode-select{height:42px;max-width:150px;background:#1b1a26;color:#e8e4ff;border:1px solid #4b416a;border-radius:14px;padding:0 10px;outline:none}
+.plus-btn{font-size:22px;color:#c4b5fd;border-color:#51416f;background:linear-gradient(145deg,#251d39,#15151e);box-shadow:inset 0 0 18px #9b7bff16}
+.poc-plus{height:42px;border-radius:14px;padding:0 13px;border:1px solid #64518d;color:#e9dcff;background:linear-gradient(120deg,#29203f,#182b37);font-size:12px;font-weight:750;white-space:nowrap}
+.poc-plus small{opacity:.65;font-weight:500}
+.composer textarea{min-width:0;min-height:46px;max-height:150px;resize:none}
+.send{height:46px;min-width:48px;background:linear-gradient(120deg,#8c72ff,#42cbd9,#d77cce);color:#0c0b12;border-radius:14px}
+.msg{position:relative;animation:bubbleIn .28s cubic-bezier(.2,.8,.2,1) both;line-height:1.6}
+.msg.user{border-radius:19px 19px 5px 19px;background:linear-gradient(135deg,#eeeaff,#d7f4f4);color:#171522}
+.msg.assistant{border-radius:19px 19px 19px 5px}
+.reactions{display:flex;gap:5px;margin:7px 0 0 4px;flex-wrap:wrap}
+.reaction{border:1px solid #353342;background:#191821;color:#d8d4e8;border-radius:20px;padding:4px 8px;font-size:13px;cursor:pointer;transition:.18s}
+.reaction.active{border-color:#a78bfa;background:#302647;transform:translateY(-2px)}
+.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.suggestion{border:1px solid #343342;border-radius:22px;background:#171720;color:#ded9f0;padding:9px 13px;font-size:12px;cursor:pointer}
+.suggestion:hover{border-color:#8c79c6;background:#211d30}
+.welcome h1{max-width:700px}
+.welcome h1 em{font-style:normal;background:linear-gradient(100deg,#c3b3ff,#78e4e8,#f0a4d9);background-clip:text;-webkit-background-clip:text;color:transparent}
+.chat{box-shadow:0 18px 55px #0003}
+.messages{scroll-behavior:smooth}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){
+ .app{display:flex;min-height:100dvh}
+ .side{position:fixed;inset:0 auto 0 0;width:min(300px,84vw);height:100dvh;z-index:40;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:22px 15px;background:#11111a;border-right:1px solid #383447;box-shadow:20px 0 55px #0008}
+ .side.drawer-open{transform:translateX(0)}
+ .drawer-shade.show{display:block;position:fixed;inset:0;z-index:35;background:#0009;backdrop-filter:blur(3px)}
+ .side .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto}
+ .side .nav button.mode-btn{min-height:68px}
+ .side .nav-label,.side .side-foot{display:block}
+ .main{min-height:100dvh;flex:1;padding-bottom:env(safe-area-inset-bottom)}
+ .mobilebar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid #292833;background:#0c0c11;position:sticky;top:0;z-index:10}
+ .top{height:38px;padding:0 14px}
+ .content{padding:clamp(24px,9vh,90px) 17px 150px;gap:8px;display:flex;flex-direction:column;min-height:calc(100dvh - 100px)}
+ .welcome{order:0;margin-top:auto}
+ .welcome h1{font-size:clamp(29px,8vw,38px);letter-spacing:-1.4px}
+ .welcome p{font-size:14px}
+ .cards{display:none!important}
+ .suggestions{margin:18px 0 24px}
+ .chat{order:1;display:flex;flex-direction:column;min-height:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+ .agentbar{display:none}
+ .messages{padding:4px 0 16px;min-height:0;max-height:none;overflow:visible;display:grid;gap:12px}
+ .msg{max-width:91%;padding:13px 15px;font-size:14px}
+ .composer{position:fixed;z-index:25;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b0b10e8,#11111afc);border-top:1px solid #302d3b;display:flex;flex-direction:column;gap:9px;backdrop-filter:blur(18px)}
+ .composer-tools{width:100%;display:flex;align-items:center;gap:7px}
+ .composer-entry{display:flex;align-items:flex-end;width:100%;gap:8px}
+ .composer textarea{min-height:46px;max-height:120px;border-radius:16px;padding:12px 14px}
+ .mode-select{flex:1;max-width:none;min-width:0}
+ .poc-plus{margin-left:auto}
+ .tool-pop{bottom:50px}
+ .note{display:none}
+}
+@media(min-width:721px){.mobilebar{display:none}.drawer-shade{display:none!important}.composer-entry{display:flex;align-items:flex-end;gap:8px;flex:1}.composer-tools{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){.msg,.tool-pop.open,.side{animation:none;transition:none}}
+
 </style>
 </head>
 <body>
@@ -91,10 +161,21 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 </nav></div>
 <div class="side-foot">Independent project · RXstarGaming ecosystem<br>Original content. Respectful and safe use.</div>
 </aside>
+<div class="drawer-shade" id="drawerShade"></div>
 <main class="main">
+<div class="mobilebar">
+<button type="button" id="menuToggle" aria-label="Open menu">☰</button>
+<div class="mobile-brand">POCai</div>
+<button type="button" class="relink" id="reLink">▶ rePOCai</button>
+</div>
 <header class="top"><small id="crumb">AI Chat / Assistant</small><span class="pill">PREVIEW BUILD</span></header>
 <section class="content">
-<div class="welcome" id="welcome"><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Make something<br>worth sharing.</h1><p>One workspace for ideas, content, design, characters, gaming and code. Start with a prompt or choose a studio.</p></div>
+<div class="welcome" id="welcome"><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Hi there.<br>What should we <em>dive into?</em></h1><p>One intelligence. Many ways to create.</p>
+<div class="suggestions" id="suggestions">
+<button class="suggestion" data-prompt="Help me explore a new idea.">✦ For you</button>
+<button class="suggestion" data-prompt="Help me develop an original image concept.">✧ Create a visual</button>
+<button class="suggestion" data-prompt="Help me build a new project from scratch.">⌘ Build an idea</button>
+</div></div>
 <div class="cards" id="cards">
 <div class="card"><span>✍</span><b>Shape an idea</b><p>Turn a rough thought into a clear plan, post or script.</p></div>
 <div class="card"><span>✧</span><b>Explore a visual</b><p>Develop original image concepts and creative direction.</p></div>
@@ -104,7 +185,22 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 <div class="chat">
 <div class="agentbar" id="agentbar" data-mode="chat"><div class="orb" aria-hidden="true"><div class="orb-core"></div></div><div><div class="agent-title">POC AI · INTELLIGENCE CORE</div><div class="agent-status" id="agentstatus">Online · Ready to assist</div></div></div>
 <div class="messages" id="messages"><div class="msg assistant">Hello. I’m POC AI. What are we working on?</div></div>
-<form class="composer" id="form"><textarea id="prompt" placeholder="Message POC AI…" maxlength="6000" required></textarea><button class="send" id="send">Send ↗</button></form>
+<form class="composer" id="form">
+<div class="composer-tools">
+<div class="tool-wrap"><button class="tool-btn plus-btn" type="button" id="plusToggle" aria-label="More actions">＋</button>
+<div class="tool-pop" id="plusMenu">
+<button type="button" data-action="idea">✦ Brainstorm an idea</button>
+<button type="button" data-action="plan">▦ Create a plan</button>
+<button type="button" data-action="summarize">≋ Summarize text</button>
+<button type="button" data-action="attach">↥ Attachments · Coming soon</button>
+</div></div>
+<select class="mode-select" id="modeSelect" aria-label="Choose POC AI studio">
+<option value="chat">✳ AI Chat</option><option value="content">◆ Content</option><option value="design">✧ Image & Design</option><option value="character">◇ Character</option><option value="gaming">▣ Gaming & Anime</option><option value="workspace">▦ Workspace</option><option value="code">⌘ Website & Code</option>
+</select>
+<button class="poc-plus" type="button" id="pocPlus">POCai+ <small>· Preview</small></button>
+</div>
+<div class="composer-entry"><textarea id="prompt" placeholder="Ask POCai anything…" maxlength="6000" required></textarea><button class="send" id="send" aria-label="Send message">➤</button></div>
+</form>
 </div>
 <div class="note">AI responses can be inaccurate. Don't share passwords, payment details or sensitive personal information.</div>
 </section>
@@ -112,11 +208,48 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 </div>
 <script>
 const labels={chat:"AI Chat",content:"Content Studio",design:"Image & Design Studio",character:"Character Creator",gaming:"Gaming & Anime Hub",workspace:"Personal AI Workspace",code:"Website & Code Assistant"};
-const prompts={chat:"You are POC AI, a helpful creative assistant. Be clear, practical, original and respectful.",content:"You are POC AI Content Studio. Help create original titles, descriptions, scripts, posts and content plans.",design:"You are POC AI Design Studio. Help develop original visual concepts, image prompts, layouts and art direction. Do not claim to generate an image unless an image tool is connected.",character:"You are POC AI Character Creator. Help invent original fictional characters, biographies, personalities and worlds.",gaming:"You are POC AI Gaming & Anime guide. Help with gaming and anime discussions, explanations and recommendations. Be clear when information may be outdated.",workspace:"You are POC AI Workspace assistant. Help organize projects, notes, plans and task lists. This preview does not yet save data between sessions.",code:"You are POC AI Website & Code Assistant. Help write, explain and debug HTML, CSS, JavaScript and other code. Explain assumptions."};
 let mode="chat";
 const messages=document.querySelector("#messages"),promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),agentbar=document.querySelector("#agentbar"),agentstatus=document.querySelector("#agentstatus");
 const history=[];
-document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;mode=b.dataset.page;document.querySelectorAll(".nav button").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});agentbar.dataset.mode=mode;document.querySelector("#crumb").textContent=labels[mode]+" / POC AI";document.querySelector(".agent-title").textContent="POC AI · "+labels[mode].toUpperCase();agentstatus.textContent="Online · "+labels[mode]+" mode";document.querySelector("#welcome h1").textContent=labels[mode];document.querySelector("#welcome p").textContent="A focused workspace for "+labels[mode].toLowerCase()+". Ask POC AI to help you get started.";document.querySelector("#cards").classList.toggle("hidden",mode!=="chat");history.length=0;messages.innerHTML="";add("You are now in "+labels[mode]+". What would you like to create?","assistant");});
-function add(text,who){const el=document.createElement("div");el.className="msg "+who;el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el;}
-document.querySelector("#form").addEventListener("submit",async e=>{e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});promptBox.value="";send.disabled=true;agentbar.classList.add("thinking");agentstatus.textContent="Thinking · processing your message";const wait=add("Thinking…","assistant");try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,history:history.slice(-12)})});const data=await r.json();if(!r.ok)throw new Error(data.error||"AI request failed ("+r.status+")");const answer=data.reply||"I couldn't form a response. Please try again.";wait.textContent=answer;history.push({role:"assistant",content:answer});}catch(err){wait.textContent="I couldn't reach a working AI response: "+err.message;}finally{agentbar.classList.remove("thinking");agentstatus.textContent="Online · Ready to assist";send.disabled=false;promptBox.focus();}});</script>
+function setMode(next){
+ if(!labels[next])return; mode=next;
+ document.querySelectorAll(".nav button[data-page]").forEach(x=>{const active=x.dataset.page===mode;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});
+ document.querySelector("#modeSelect").value=mode;
+ if(agentbar){agentbar.dataset.mode=mode;document.querySelector(".agent-title").textContent="POC AI · "+labels[mode].toUpperCase();agentstatus.textContent="Online · "+labels[mode]+" mode";}
+ document.querySelector("#crumb").textContent=labels[mode]+" / POC AI";
+ document.querySelector("#welcome h1").innerHTML=labels[mode]+"<br><em>What shall we create?</em>";
+ document.querySelector("#welcome p").textContent="A focused space for "+labels[mode].toLowerCase()+". Let's make something useful.";
+ history.length=0;messages.innerHTML="";add("You're now in "+labels[mode]+". What would you like to work on?","assistant");
+}
+document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;setMode(b.dataset.page);closeDrawer();});
+document.querySelector("#modeSelect").addEventListener("change",e=>setMode(e.target.value));
+function add(text,who){
+ const el=document.createElement("div");el.className="msg "+who;el.textContent=text;messages.append(el);
+ if(who==="assistant"){
+  const bar=document.createElement("div");bar.className="reactions";
+  [["✦","Spark"],["♡","Like"],["😂","Funny"],["🤔","Thinking"],["👏","Bravo"]].forEach(([emoji,label])=>{const b=document.createElement("button");b.type="button";b.className="reaction";b.textContent=emoji;b.title=label;b.setAttribute("aria-label",label);b.addEventListener("click",()=>{b.classList.toggle("active");});bar.append(b);});
+  el.append(bar);
+ }
+ messages.scrollTop=messages.scrollHeight;return el;
+}
+document.querySelector("#form").addEventListener("submit",async e=>{
+ e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});promptBox.value="";send.disabled=true;
+ if(agentbar){agentbar.classList.add("thinking");agentstatus.textContent="Thinking · processing your message";}
+ const wait=add("Thinking…","assistant");
+ try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,history:history.slice(-12)})});const data=await r.json();if(!r.ok)throw new Error(data.error||"AI request failed ("+r.status+")");const answer=data.reply||"I couldn't form a response. Please try again.";wait.firstChild.textContent=answer;history.push({role:"assistant",content:answer});}
+ catch(err){wait.firstChild.textContent="I couldn't reach a working AI response: "+err.message;}
+ finally{if(agentbar){agentbar.classList.remove("thinking");agentstatus.textContent="Online · Ready to assist";}send.disabled=false;promptBox.focus();}
+});
+document.querySelectorAll(".suggestion").forEach(b=>b.addEventListener("click",()=>{promptBox.value=b.dataset.prompt;promptBox.focus();}));
+const plusMenu=document.querySelector("#plusMenu");
+document.querySelector("#plusToggle").addEventListener("click",()=>plusMenu.classList.toggle("open"));
+plusMenu.addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(!b)return;const templates={idea:"Help me brainstorm five original ideas for ",plan:"Create a practical step-by-step plan for ",summarize:"Please summarize this text: "};if(templates[b.dataset.action]){promptBox.value=templates[b.dataset.action];promptBox.focus();}else{alert("File attachments are planned for a future POC AI update.");}plusMenu.classList.remove("open");});
+document.querySelector("#pocPlus").addEventListener("click",()=>alert("POCai+ is a planned account-based advanced workspace. Account sign-in and its feature controls are not available in this preview yet."));
+document.querySelector("#reLink").addEventListener("click",()=>alert("rePOCai video studio · Coming Soon"));
+const drawer=document.querySelector(".side"),shade=document.querySelector("#drawerShade");
+function openDrawer(){drawer.classList.add("drawer-open");shade.classList.add("show");}
+function closeDrawer(){drawer.classList.remove("drawer-open");shade.classList.remove("show");}
+document.querySelector("#menuToggle").addEventListener("click",openDrawer);shade.addEventListener("click",closeDrawer);
+document.addEventListener("click",e=>{if(!e.target.closest(".tool-wrap"))plusMenu.classList.remove("open");});
+</script>
 </body></html>

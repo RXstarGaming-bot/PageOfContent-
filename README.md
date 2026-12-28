@@ -26,7 +26,7 @@ A standalone dark-mode creative AI workspace for the RXstarGaming ecosystem.
 Connect the GitHub repository to Cloudflare Workers & Pages, select the repository and configure the build/deploy command as `npx wrangler deploy`. The repository includes `wrangler.jsonc`; Cloudflare will deploy the Worker and its static assets.
 
 ## Important limitations in this first scaffold
-- The chat endpoint is a prototype and is not yet protected by user authentication or abuse-rate controls. Do not expose it publicly until Cloudflare Turnstile/rate limiting and appropriate access controls are configured.
+- The chat endpoint now has a Cloudflare Worker rate-limiting binding (12 requests per 60 seconds per client IP, evaluated per Cloudflare location) and a 64 KB request-body limit. Cloudflare documents these limits as approximate and location-local; IP limits can also affect people sharing a network. This is an initial abuse barrier, not authentication. User authentication, account-level quotas, stronger bot protection (such as Turnstile), and authorization checks are still required before unrestricted public launch.
 - The D1 schema is prepared, but user sign-in, saved chat history, project CRUD and file upload UI are not implemented yet.
 - File uploads and persistent media storage are deferred; this version does not require an R2 bucket.
 - Image generation, web research, specialist agents and YouTube/other account integrations are not connected yet; see the technology plan before adopting services.
@@ -41,7 +41,7 @@ Connect the GitHub repository to Cloudflare Workers & Pages, select the reposito
 - `tests/ai-core.test.js` covers core validation, model selection, history handling, and common response formats. Run with `npm test` after installing dependencies.
 - Optional model variables can be configured as `AI_MODEL_CHAT`, `AI_MODEL_CONTENT`, `AI_MODEL_DESIGN`, `AI_MODEL_CHARACTER`, `AI_MODEL_GAMING`, `AI_MODEL_WORKSPACE`, and `AI_MODEL_CODE`. If unset, each studio uses `AI_MODEL`. All modes remain one POC AI product.
 
-These changes do not yet add web search, image generation, login, persistent conversation memory, or production rate limiting. Do not advertise those as available until implemented and tested.
+The Worker now enforces a configured request rate limit and bounded request/history sizes. These changes do not add web search, image generation, login, persistent conversation memory, account-level quotas, or a strict globally consistent limiter. Do not advertise those as available until implemented and tested.
 
 
 ## rePOCai — coming soon

@@ -249,7 +249,7 @@ body{background:radial-gradient(ellipse at 8% -10%,#6348a526,transparent 34%),ra
 .image-studio h2{background:linear-gradient(100deg,#e4d9ff,#88e6eb);background-clip:text;-webkit-background-clip:text;color:transparent}
 @keyframes brandBreathe{0%,100%{box-shadow:0 0 15px #8d75ff20,inset 0 0 12px #58dce811}50%{box-shadow:0 0 25px #8d75ff44,inset 0 0 17px #58dce822}}
 @keyframes auroraDrift{0%,100%{background-position:0% 0%,100% 0%,0 0}50%{background-position:15% 8%,85% 12%,0 0}}
-@media(prefers-reduced-motion:no-preference){body{animation:auroraDrift 18s ease-in-out infinite}.mode-btn,.appearance-btn,.send,.image-generate{transition:transform .2s ease,filter .2s ease,background .2s ease,border-color .2s ease}}
+@media(prefers-reduced-motion:no-preference){.mode-btn,.appearance-btn,.send,.image-generate{transition:transform .2s ease,filter .2s ease,background .2s ease,border-color .2s ease}}
 body[data-theme="light"]{--bg:#f3f4fb;--panel:#fff;--panel2:#eceefa;--line:#dfe1ef;--muted:#636b83;--text:#24243a;background:radial-gradient(ellipse at 8% -10%,#b5a0ff35,transparent 34%),radial-gradient(ellipse at 92% 0%,#83e3e535,transparent 30%),#f3f4fb}
 body[data-theme="light"] .side{background:linear-gradient(180deg,#ffffffed,#f5f6ffed)}
 body[data-theme="light"] .top{background:#ffffffd9}
@@ -513,16 +513,20 @@ const generateImageBtn=document.querySelector("#generateImageBtn");
 const imagePreview=document.querySelector("#imagePreview");
 const generatedImage=document.querySelector("#generatedImage");
 const downloadImage=document.querySelector("#downloadImage");
+let imageAvailable=false,imageBusy=false,imageObjectUrl=null;
+function syncImageButton(){generateImageBtn.disabled=!imageAvailable||imageBusy;}
 async function refreshImageAvailability(){
  try{
   const response=await fetch("/api/health",{cache:"no-store"});
   const data=await response.json();
-  const enabled=Boolean(response.ok&&data.capabilities&&data.capabilities.imageGeneration);
-  generateImageBtn.disabled=!enabled;
-  imageStatus.textContent=enabled?"Ready · FLUX.1 schnell is connected.":"Image generation is disabled until account usage and billing are reviewed.";
+  imageAvailable=Boolean(response.ok&&data.capabilities&&data.capabilities.imageGeneration);
+  syncImageButton();
+  imageStatus.textContent=imageAvailable
+   ?"Ready · FLUX.1 schnell is connected."
+   :"Image creation is switched off in Worker settings. Check the image-generation setting and account usage allowance.";
  }catch(error){
-  generateImageBtn.disabled=true;
-  imageStatus.textContent="Image generation status could not be checked.";
+  imageAvailable=false;syncImageButton();
+  imageStatus.textContent="Couldn't check image service status. Refresh this page to retry.";
  }
 }
 refreshImageAvailability();
@@ -533,16 +537,29 @@ document.querySelector("#imageStudio").addEventListener("click",e=>{
 generateImageBtn.addEventListener("click",async()=>{
  const prompt=imagePrompt.value.trim();
  if(!prompt){imageStatus.textContent="Describe your image first.";imagePrompt.focus();return;}
- generateImageBtn.disabled=true;imageStatus.textContent="Creating your image…";imagePreview.hidden=true;
+ imageBusy=true;syncImageButton();imageStatus.textContent="Creating your image. This can take a little while…";imagePreview.hidden=true;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),120000);
  try{
-  const response=await fetch("/api/image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"Image generation failed.");
-  const dataUrl="data:"+(data.mimeType||"image/jpeg")+";base64,"+data.image;
-  generatedImage.src=dataUrl;downloadImage.href=dataUrl;imagePreview.hidden=false;
-  imageStatus.textContent="Image created with "+(data.model||"POCai Image Creation")+".";
- }catch(error){imageStatus.textContent=error.message;}
- finally{generateImageBtn.disabled=false;}
+  const response=await fetch("/api/image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt}),signal:controller.signal});
+  if(!response.ok){
+   let message="Image generation failed ("+response.status+").";
+   try{const data=await response.json();if(data.error)message=data.error;}catch{}
+   throw new Error(message);
+  }
+  const blob=await response.blob();
+  if(!blob.size)throw new Error("The image service returned an empty file. Please try again.");
+  if(imageObjectUrl)URL.revokeObjectURL(imageObjectUrl);
+  imageObjectUrl=URL.createObjectURL(blob);
+  generatedImage.src=imageObjectUrl;downloadImage.href=imageObjectUrl;imagePreview.hidden=false;
+  imageStatus.textContent="Image created · "+(response.headers.get("x-pocai-image-model")||"POCai Image Creation")+".";
+ }catch(error){
+  imageStatus.textContent=error.name==="AbortError"
+   ?"Image generation took too long. Please try again."
+   :(error.message||"Image generation failed. Please try again.");
+ }finally{
+  clearTimeout(timeout);imageBusy=false;syncImageButton();
+ }
 });
 document.querySelector("#form").addEventListener("submit",async e=>{
  e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});saveCurrentChat();promptBox.value="";send.disabled=true;

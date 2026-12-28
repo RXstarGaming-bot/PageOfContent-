@@ -26,13 +26,8 @@ Cloudflare Workers AI — `@cf/black-forest-labs/flux-1-schnell`.
 This is a provider-hosted model integration, not a claim that POCai trained its own image model. POCai's original contribution is the studio UI, API route, prompt validation, and integration architecture.
 
 
-## General-purpose engine directory
+## Creative workflows
 
-The Image & Design interface links to:
-- [ComfyUI](https://github.com/comfyanonymous/ComfyUI)
-- [Fooocus](https://github.com/lllyasviel/Fooocus)
-- [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui)
+The Image & Design interface presents four non-explicit workflows: the integrated FLUX.1 schnell endpoint, fantasy and environment concepts, original character and illustration concepts, and non-sexual 3D/game concepts.
 
-These are listed as general-purpose creative engines, not as adult-content services. Check their official documentation for current requirements, terms, and costs.
-
-The refreshed studio uses POCai's Aurora theme: navy surfaces, violet/cyan/pink accents, a redesigned wordmark treatment, and motion that respects reduced-motion settings.
+Additional model providers will be considered only after reviewing safety, licensing, privacy, hardware requirements, and total cost.

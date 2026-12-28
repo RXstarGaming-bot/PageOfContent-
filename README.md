@@ -1,5 +1,9 @@
 # PageOfContent — POC AI
 
+> One assistant, one identity, continuously upgraded. Studios are task modes, not separate product tiers.
+
+See [POC AI Technology & Build Plan](docs/POC-AI-TECH-PLAN.md) for the open-source review, architecture decisions, licensing notes, launch gates, and roadmap.
+
 A standalone dark-mode creative AI workspace for the RXstarGaming ecosystem.
 
 ## Included in this starter
@@ -25,6 +29,6 @@ Connect the GitHub repository to Cloudflare Workers & Pages, select the reposito
 - The chat endpoint is a prototype and is not yet protected by user authentication or abuse-rate controls. Do not expose it publicly until Cloudflare Turnstile/rate limiting and appropriate access controls are configured.
 - The D1 schema is prepared, but user sign-in, saved chat history, project CRUD and file upload UI are not implemented yet.
 - File uploads and persistent media storage are deferred; this version does not require an R2 bucket.
-- Image generation, web search and YouTube/other account integrations require separate approved services and connections.
+- Image generation, web research, specialist agents and YouTube/other account integrations are not connected yet; see the technology plan before adopting services.
 - Free-plan quotas apply. Do not enable paid usage without reviewing pricing and setting limits.
 - The application is designed for lawful, original, non-explicit creative use and does not bypass platform safeguards.

@@ -63,3 +63,58 @@ test("health reports rate limiting separately from authentication", async () => 
   assert.equal(health.security.chatRateLimitConfigured, true);
   assert.equal(health.security.authenticationConfigured, false);
 });
+
+test("web research stays disabled unless explicitly enabled in deployment config", async () => {
+  let searchCalled = false;
+  const env = makeEnv({
+    AI: {
+      run: async () => ({ response: "POC AI test reply" }),
+      websearch: async () => { searchCalled = true; return Response.json({ items: [] }); }
+    }
+  });
+  const response = await worker.fetch(post(JSON.stringify({ message: "Who's Mia Khalifa" })), env);
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(searchCalled, false);
+  assert.equal(data.research.used, false);
+});
+
+test("enabled web research grounds identity answers and returns source links", async () => {
+  let capturedMessages = [];
+  const env = makeEnv({
+    WEB_SEARCH_ENABLED: "true",
+    WEB_SEARCH_PROVIDER: "ceramic",
+    AI: {
+      websearch: async options => {
+        assert.equal(options.gatewayId, "default");
+        assert.equal(options.provider, "ceramic");
+        return Response.json({ items: [{ title: "Example profile", url: "https://example.com/profile", description: "Public profile summary" }] });
+      },
+      run: async (_model, options) => {
+        capturedMessages = options.messages;
+        return { response: "This is a sourced answer [1]." };
+      }
+    }
+  });
+  const response = await worker.fetch(post(JSON.stringify({ message: "Who's Mia Khalifa" })), env);
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.research.used, true);
+  assert.equal(data.sources.length, 1);
+  assert.equal(data.sources[0].url, "https://example.com/profile");
+  assert.ok(capturedMessages.some(message => String(message.content).includes("LIVE WEB SEARCH RESULTS")));
+});
+
+test("explicit-content discovery is not sent to the web search provider", async () => {
+  let searchCalled = false;
+  const env = makeEnv({
+    WEB_SEARCH_ENABLED: "true",
+    AI: {
+      websearch: async () => { searchCalled = true; return Response.json({ items: [] }); },
+      run: async () => ({ response: "I can help with non-explicit public information instead." })
+    }
+  });
+  const response = await worker.fetch(post(JSON.stringify({ message: "Angela White sucking dick" })), env);
+  assert.equal(response.status, 200);
+  assert.equal(searchCalled, false);
+});

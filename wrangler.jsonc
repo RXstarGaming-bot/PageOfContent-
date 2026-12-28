@@ -14,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "pageofcontent-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "c80e1ba2-9c4b-4c1a-8d01-f72b03ac251e"
     }
   ],
   "r2_buckets": [

@@ -20,7 +20,7 @@
   "ratelimits": [
     {
       "name": "CHAT_LIMITER",
-      "namespace_id": "824701",
+      "namespace_id": "824701280312",
       "simple": {
         "limit": 12,
         "period": 60

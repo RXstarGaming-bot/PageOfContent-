@@ -143,6 +143,7 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 @media(min-width:721px){.mobilebar{display:none}.drawer-shade{display:none!important}.composer-entry{display:flex;align-items:flex-end;gap:8px;flex:1}.composer-tools{flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){.msg,.tool-pop.open,.side{animation:none;transition:none}}
 
+.side-section{display:grid;gap:5px}.side-action,.side-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#c9c6d4;text-decoration:none;text-align:left;font-size:12px;cursor:pointer}.side-action:hover,.side-link:hover{background:#211e2d;border-color:#383148;color:#fff}.history-list{display:grid;gap:4px;max-height:220px;overflow:auto}.history-empty{padding:7px 12px;color:#777;font-size:11px}.history-item{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border:0;border-radius:8px;padding:8px 12px;background:#15141b;color:#aaa;font-size:11px;cursor:pointer}.history-item.active,.history-item:hover{background:#29243a;color:#fff}.blockchain-action{border-color:#353047;background:linear-gradient(100deg,#1a1725,#121b20)}.info-overlay{display:none;position:fixed;inset:0;z-index:70;background:#000a;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center}.info-overlay.open{display:flex}.info-card{width:min(540px,100%);max-height:82dvh;overflow:auto;border:1px solid #49415f;border-radius:20px;background:#15141d;padding:22px;box-shadow:0 20px 80px #000a}.info-card h2{margin:0 0 8px;background:linear-gradient(100deg,#c7b6ff,#79e5e8);background-clip:text;-webkit-background-clip:text;color:transparent}.info-card p{color:#b7b3c2;font-size:13px;line-height:1.65}.info-close{float:right;border:1px solid #464052;border-radius:10px;background:#211e2a;color:#fff;padding:7px 10px;cursor:pointer}.info-card a{color:#b9a8ff}@media(max-width:720px){.side{overflow-y:auto;gap:14px}.history-list{max-height:150px}.side-foot{display:block}}
 </style>
 </head>
 <body>
@@ -159,7 +160,10 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 <button class="mode-btn" data-page="code" aria-pressed="false"><span class="mode-icon">⌘</span><span class="mode-label">Website & Code</span></button>
 <button class="mode-btn repocai-btn" type="button" disabled aria-disabled="true" aria-label="rePOCai video studio, coming soon"><span class="mode-icon">▶</span><span class="mode-label">rePOCai</span><span class="coming-soon">COMING SOON</span></button>
 </nav></div>
-<div class="side-foot">Independent project · RXstarGaming ecosystem<br>Original content. Respectful and safe use.</div>
+<div class="side-section"><div class="nav-label">YOUR CHATS</div><button class="side-action" type="button" id="newChatBtn">＋ New chat</button><div id="historyList" class="history-list"><div class="history-empty">Your recent chats will appear here.</div></div></div>
+<div class="side-section"><div class="nav-label">EXPLORE</div><button class="side-action" type="button" id="aboutBtn">ⓘ About POCai</button><button class="side-action blockchain-action" type="button" id="blockchainBtn"><span>⛓ Blockchain</span><span class="coming-soon">COMING SOON</span></button></div>
+<div class="side-section"><div class="nav-label">PROJECT & POLICIES</div><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-" target="_blank" rel="noopener">↗ POCai · GitHub</a><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/POCAI-TERMS-AND-POLICIES.md" target="_blank" rel="noopener">▤ POCai Terms & Policies</a></div>
+<div class="side-foot">Made by Mohamed Arbi Zammeli<br>PageOfContent · POCai</div>
 </aside>
 <div class="drawer-shade" id="drawerShade"></div>
 <main class="main">
@@ -204,13 +208,22 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 </div>
 <div class="note">AI responses can be inaccurate. Don't share passwords, payment details or sensitive personal information.</div>
 </section>
+<div class="info-overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><div class="info-card"><button class="info-close" type="button" id="infoClose">Close</button><h2 id="infoTitle">About POCai</h2><p><strong>POCai (PageOfContent)</strong> is an evolving creative intelligence workspace bringing AI conversation, content, visual design, character creation, gaming, productivity and coding tools together.</p><p>Our goal is to build a modular, useful platform that grows carefully over time. rePOCai video creation and Blockchain are future concepts, not active services.</p><p><strong>Made by Mohamed Arbi Zammeli.</strong></p><p>AI output may be inaccurate. Review important results before relying on or publishing them.</p><p><a href="https://github.com/RXstarGaming-bot/PageOfContent-" target="_blank" rel="noopener">POCai GitHub</a> · <a href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/POCAI-TERMS-AND-POLICIES.md" target="_blank" rel="noopener">Terms & Policies</a></p></div></div>
 </main>
 </div>
 <script>
 const labels={chat:"AI Chat",content:"Content Studio",design:"Image & Design Studio",character:"Character Creator",gaming:"Gaming & Anime Hub",workspace:"Personal AI Workspace",code:"Website & Code Assistant"};
 let mode="chat";
 const messages=document.querySelector("#messages"),promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),agentbar=document.querySelector("#agentbar"),agentstatus=document.querySelector("#agentstatus");
-const history=[];
+let history=[];
+const HISTORY_KEY="pocai_chat_history_v1";
+let chats=loadChats(),currentChatId=null;
+function loadChats(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]").slice(0,40)}catch(e){return []}}
+function persistChats(){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(chats.slice(0,40)))}catch(e){}}
+function renderHistory(){const list=document.querySelector("#historyList");if(!list)return;list.innerHTML="";if(!chats.length){list.innerHTML='<div class="history-empty">Your recent chats will appear here.</div>';return;}chats.slice().sort((a,b)=>b.updated-a.updated).forEach(c=>{const b=document.createElement("button");b.type="button";b.className="history-item"+(c.id===currentChatId?" active":"");b.textContent=c.title||"New chat";b.title=b.textContent;b.addEventListener("click",()=>restoreChat(c.id));list.append(b);});}
+function saveCurrentChat(){if(!history.length)return;let c=chats.find(x=>x.id===currentChatId);if(!c){currentChatId="c"+Date.now().toString(36);const first=history.find(m=>m.role==="user");c={id:currentChatId,title:first?first.content.slice(0,48):"New chat",messages:[],updated:Date.now()};chats.unshift(c);}c.messages=history.slice(-60);c.updated=Date.now();persistChats();renderHistory();}
+function restoreChat(id){const c=chats.find(x=>x.id===id);if(!c)return;currentChatId=id;history.length=0;history.push(...c.messages);messages.innerHTML="";c.messages.forEach(m=>add(m.content,m.role==="user"?"user":"assistant"));renderHistory();closeDrawer();}
+function newChat(){currentChatId=null;history.length=0;messages.innerHTML="";add("Hello. I’m POCai. What are we working on?","assistant");renderHistory();closeDrawer();}
 function setMode(next){
  if(!labels[next])return; mode=next;
  document.querySelectorAll(".nav button[data-page]").forEach(x=>{const active=x.dataset.page===mode;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});
@@ -233,10 +246,10 @@ function add(text,who){
  messages.scrollTop=messages.scrollHeight;return el;
 }
 document.querySelector("#form").addEventListener("submit",async e=>{
- e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});promptBox.value="";send.disabled=true;
+ e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});saveCurrentChat();promptBox.value="";send.disabled=true;
  if(agentbar){agentbar.classList.add("thinking");agentstatus.textContent="Thinking · processing your message";}
  const wait=add("Thinking…","assistant");
- try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,history:history.slice(-12)})});const data=await r.json();if(!r.ok)throw new Error(data.error||"AI request failed ("+r.status+")");const answer=data.reply||"I couldn't form a response. Please try again.";wait.firstChild.textContent=answer;history.push({role:"assistant",content:answer});}
+ try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,history:history.slice(-12)})});const data=await r.json();if(!r.ok)throw new Error(data.error||"AI request failed ("+r.status+")");const answer=data.reply||"I couldn't form a response. Please try again.";wait.firstChild.textContent=answer;history.push({role:"assistant",content:answer});saveCurrentChat();}
  catch(err){wait.firstChild.textContent="I couldn't reach a working AI response: "+err.message;}
  finally{if(agentbar){agentbar.classList.remove("thinking");agentstatus.textContent="Online · Ready to assist";}send.disabled=false;promptBox.focus();}
 });
@@ -250,6 +263,12 @@ const drawer=document.querySelector(".side"),shade=document.querySelector("#draw
 function openDrawer(){drawer.classList.add("drawer-open");shade.classList.add("show");}
 function closeDrawer(){drawer.classList.remove("drawer-open");shade.classList.remove("show");}
 document.querySelector("#menuToggle").addEventListener("click",openDrawer);shade.addEventListener("click",closeDrawer);
+document.querySelector("#newChatBtn").addEventListener("click",newChat);
+document.querySelector("#aboutBtn").addEventListener("click",()=>{document.querySelector("#infoOverlay").classList.add("open");closeDrawer();});
+document.querySelector("#infoClose").addEventListener("click",()=>document.querySelector("#infoOverlay").classList.remove("open"));
+document.querySelector("#infoOverlay").addEventListener("click",e=>{if(e.target.id==="infoOverlay")e.currentTarget.classList.remove("open")});
+document.querySelector("#blockchainBtn").addEventListener("click",()=>alert("POCai Blockchain is a future concept. No wallet, exchange or crypto transactions are available."));
+renderHistory();
 document.addEventListener("click",e=>{if(!e.target.closest(".tool-wrap"))plusMenu.classList.remove("open");});
 </script>
 </body></html>

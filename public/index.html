@@ -279,6 +279,16 @@ body[data-theme="light"] .engine-current{background:linear-gradient(145deg,#eee8
 body[data-theme="light"] .engine-tag{color:#51447d}
 @media(max-width:540px){.engine-grid{grid-template-columns:1fr}.engine-card{min-height:110px}}
 
+
+/* POCai Add-ons directory */
+.addons-library{animation:fadeUp .32s ease both}
+.addons-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.addons-heading h3{margin:5px 0;font-size:clamp(20px,3vw,26px);letter-spacing:-.6px}
+.addons-heading .studio-copy{max-width:600px}
+.addon-launch{align-self:flex-start;margin-top:8px;padding:8px 11px;border:1px solid #65558f;border-radius:10px;background:linear-gradient(110deg,#6d5bd0,#327f9b);color:#fff;font:600 11px inherit;cursor:pointer;transition:transform .18s,filter .18s}
+.addon-launch:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.addon-launch:focus-visible{outline:2px solid #8de7ef;outline-offset:3px}
+@media(max-width:620px){.addons-library{padding:14px}.addons-library .engine-grid{grid-template-columns:1fr}.addons-heading{display:block}}
 </style>
 </head>
 <body>
@@ -293,6 +303,7 @@ body[data-theme="light"] .engine-tag{color:#51447d}
 <button class="mode-btn" data-page="gaming" aria-pressed="false"><span class="mode-icon">▣</span><span class="mode-label">Gaming & Anime</span></button>
 <button class="mode-btn" data-page="workspace" aria-pressed="false"><span class="mode-icon">▦</span><span class="mode-label">Workspace</span></button>
 <button class="mode-btn" data-page="code" aria-pressed="false"><span class="mode-icon">⌘</span><span class="mode-label">Website & Code</span></button>
+<button class="mode-btn" data-page="addons" aria-pressed="false"><span class="mode-icon">✳</span><span class="mode-label">Add-ons</span></button>
 <button class="mode-btn repocai-btn" type="button" disabled aria-disabled="true" aria-label="rePOCai video studio, coming soon"><span class="mode-icon">▶</span><span class="mode-label">rePOCai</span><span class="coming-soon">COMING SOON</span></button>
 </nav></div>
 <div class="side-section"><div class="nav-label">YOUR CHATS</div><button class="side-action" type="button" id="newChatBtn">＋ New chat</button><div id="historyList" class="history-list"><div class="history-empty">Your recent chats will appear here.</div></div></div>
@@ -348,6 +359,19 @@ body[data-theme="light"] .engine-tag{color:#51447d}
 <p class="image-footnote">Additional model providers will be considered only after reviewing safety, licensing, privacy, hardware requirements, and total cost. Image generation remains disabled until account usage and billing are reviewed.</p>
 <a class="image-library-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/IMAGE-CREATION.md" target="_blank" rel="noopener noreferrer">Read POCai Image Creation guide ↗</a>
 </section>
+<section class="image-library addons-library" id="addonsLibrary" hidden aria-labelledby="addonsTitle">
+  <div class="addons-heading"><div><span class="eyebrow">MODULAR EXTENSIONS</span><h3 id="addonsTitle">POCai Add-ons</h3><p class="studio-copy">A growing collection of focused tools. Each module is clearly labelled by its real integration status.</p></div><span class="engine-tag">DEVELOPMENT PREVIEW</span></div>
+  <div class="engine-grid">
+    <article class="engine-card engine-current"><span class="engine-icon">◈</span><strong>AI Model Hub</strong><small>Browse model families, review licenses and compatibility, and plan safe model connections. No external checkpoints are downloaded or connected in this preview.</small><span class="engine-tag">Directory concept · Not connected</span><button class="addon-launch" type="button" data-launch-mode="design">Open Image & Design</button></article>
+    <article class="engine-card"><span class="engine-icon">⌘</span><strong>Developer Studio</strong><small>Use POCai's existing coding workspace for code explanations, planning, debugging guidance and web-development prompts.</small><span class="engine-tag">Existing workspace</span><button class="addon-launch" type="button" data-launch-mode="code">Open Website & Code</button></article>
+    <article class="engine-card"><span class="engine-icon">✧</span><strong>Theme Studio</strong><small>Explore the existing Aurora identity, dark and light appearance, shape controls, gradients and motion preferences.</small><span class="engine-tag">Existing appearance controls</span><button class="addon-launch" type="button" data-addon-action="theme">Show appearance controls</button></article>
+    <article class="engine-card"><span class="engine-icon">⛨</span><strong>Privacy & Security Lab</strong><small>Learn privacy fundamentals, account safety, defensive security concepts and safe network diagnostics. No anonymous-routing or dark-web proxy is provided.</small><span class="engine-tag">Learning concept · No proxy</span><button class="addon-launch" type="button" data-launch-mode="workspace">Open Workspace</button></article>
+    <article class="engine-card"><span class="engine-icon">⚙</span><strong>API & Integration Desk</strong><small>Plan API connections, inspect request/response formats, and document authentication and permission requirements.</small><span class="engine-tag">Planning tools</span><button class="addon-launch" type="button" data-launch-mode="code">Open Developer Studio</button></article>
+    <article class="engine-card"><span class="engine-icon">◇</span><strong>Compatibility & Safety</strong><small>Every future add-on must pass licensing, privacy, security, age-appropriateness, cost and reliability reviews before activation.</small><span class="engine-tag">Review required</span></article>
+  </div>
+  <p class="image-footnote">Not available in this build: explicit-content generation integrations and dark-web access proxies. No new provider, model download, network tunnel, account connection or paid service is activated by this directory.</p>
+  <a class="image-library-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/ADDONS.md" target="_blank" rel="noopener noreferrer">Read the POCai Add-ons architecture guide ↗</a>
+</section>
 <div class="cards" id="cards">
 <div class="card"><span>✍</span><b>Shape an idea</b><p>Turn a rough thought into a clear plan, post or script.</p></div>
 <div class="card"><span>✧</span><b>Explore a visual</b><p>Develop original image concepts and creative direction.</p></div>
@@ -367,7 +391,7 @@ body[data-theme="light"] .engine-tag{color:#51447d}
 <button type="button" data-action="attach">↥ Attachments · Coming soon</button>
 </div></div>
 <select class="mode-select" id="modeSelect" aria-label="Choose POC AI studio">
-<option value="chat">✳ AI Chat</option><option value="content">◆ Content</option><option value="design">✧ Image & Design</option><option value="character">◇ Character</option><option value="gaming">▣ Gaming & Anime</option><option value="workspace">▦ Workspace</option><option value="code">⌘ Website & Code</option>
+<option value="chat">✳ AI Chat</option><option value="content">◆ Content</option><option value="design">✧ Image & Design</option><option value="character">◇ Character</option><option value="gaming">▣ Gaming & Anime</option><option value="workspace">▦ Workspace</option><option value="code">⌘ Website & Code</option><option value="addons">✳ Add-ons</option>
 </select>
 <button class="poc-plus" type="button" id="pocPlus">POCai+ <small>· Preview</small></button>
 </div>
@@ -380,7 +404,7 @@ body[data-theme="light"] .engine-tag{color:#51447d}
 </main>
 </div>
 <script>
-const labels={chat:"AI Chat",content:"Content Studio",design:"Image & Design Studio",character:"Character Creator",gaming:"Gaming & Anime Hub",workspace:"Personal AI Workspace",code:"Website & Code Assistant"};
+const labels={chat:"AI Chat",content:"Content Studio",design:"Image & Design Studio",character:"Character Creator",gaming:"Gaming & Anime Hub",workspace:"Personal AI Workspace",code:"Website & Code Assistant",addons:"Add-ons & Integrations"};
 const modeQuickStarts={
  chat:["✦ Explain a tricky topic simply","Explain a topic step by step, with a clear example."],
  content:["◆ Turn an idea into a post","Help me turn a rough idea into an original, engaging post."],
@@ -388,7 +412,8 @@ const modeQuickStarts={
  character:["◇ Create a character profile","Help me create an original character with a backstory and personality."],
  gaming:["▣ Design a game concept","Help me design an original game loop, world and player goal."],
  workspace:["▦ Organize my project","Help me organize a project into priorities and manageable tasks."],
- code:["⌘ Build a small feature","Help me plan and implement a small, responsive website feature."]
+ code:["⌘ Build a small feature","Help me plan and implement a small, responsive website feature."],
+ addons:["✳ Explore POCai add-ons","Help me plan a safe, modular add-on for POCai."]
 };
 let mode="chat";
 const messages=document.querySelector("#messages"),promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),agentbar=document.querySelector("#agentbar"),agentstatus=document.querySelector("#agentstatus");
@@ -412,6 +437,8 @@ function setMode(next){
  renderModeSuggestions();
  const imageStudio=document.querySelector("#imageStudio");if(imageStudio)imageStudio.hidden=mode!=="design";
   const imageLibrary=document.querySelector("#imageLibrary");if(imageLibrary)imageLibrary.hidden=mode!=="design";
+ const addonsLibrary=document.querySelector("#addonsLibrary");if(addonsLibrary)addonsLibrary.hidden=mode!=="addons";
+ const cards=document.querySelector("#cards");if(cards)cards.hidden=mode==="addons";
  history.length=0;messages.innerHTML="";add("You're now in "+labels[mode]+". What would you like to work on?","assistant");
 }
 document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;setMode(b.dataset.page);closeDrawer();});

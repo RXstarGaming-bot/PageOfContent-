@@ -59,4 +59,4 @@ See [Image Creation documentation](docs/IMAGE-CREATION.md) for the original impl
 
 ## POCai visual identity and image engine directory
 
-The development interface now includes a refreshed Aurora visual system with a violet/cyan/pink accent palette, a redesigned POCai brand mark, subtle motion, and light/dark theme support. Image & Design also contains a directory of general-purpose creative engines (ComfyUI, Fooocus, Stable Diffusion WebUI) alongside the integrated FLUX endpoint. Third-party tools are external and their requirements, terms, and costs must be checked independently.
+The development interface now includes a refreshed Aurora visual system with a violet/cyan/pink accent palette, a redesigned POCai brand mark, subtle motion, and light/dark theme support. Image & Design also contains a directory of POCai creative workflows: integrated FLUX, fantasy/environment concepts, original character/illustration concepts, and non-sexual 3D/game concepts. Additional providers require safety, licensing, privacy, and cost review.

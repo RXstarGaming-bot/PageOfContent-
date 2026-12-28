@@ -218,12 +218,73 @@ body[data-theme="light"] .image-studio .studio-copy,body[data-theme="light"] .im
 body[data-theme="light"] .image-prompt{background:#fff;color:#252033;border-color:#d9d3e8}
 body[data-theme="light"] .image-presets button,body[data-theme="light"] .image-download{background:#f0ecfa;color:#39304f;border-color:#d8d0ec}
 @media(max-width:720px){.image-studio{padding:15px;margin-bottom:14px}.image-studio h2{font-size:19px}.image-preview img{width:100%}}
+
+/* POCai Aurora identity refresh */
+:root{--bg:#090b14;--panel:#111522;--panel2:#171d2d;--line:#292f46;--muted:#a2a9bd;--text:#f4f5ff;--accent:#a78bfa;--accent2:#58dce8;--accent3:#f1a4d7}
+body{background:radial-gradient(ellipse at 8% -10%,#6348a526,transparent 34%),radial-gradient(ellipse at 92% 0%,#26b5c51a,transparent 30%),var(--bg);background-attachment:fixed}
+.side{background:linear-gradient(180deg,#0e1220f5,#0a0d16f5);border-color:#252b40}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border:1px solid #a78bfa88;border-radius:12px;background:linear-gradient(145deg,#a78bfa28,#58dce81b);color:#d9ceff;font-size:21px;box-shadow:0 0 22px #8d75ff22,inset 0 0 16px #58dce811;animation:brandBreathe 5s ease-in-out infinite}
+.brand-logo{font-size:20px!important;letter-spacing:-1px!important;background:linear-gradient(100deg,#fff 12%,#c9b9ff 55%,#77e7e9 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.brand-logo span{color:inherit}
+.brand-subtitle{color:#a8abc0!important;letter-spacing:2.2px!important}
+.top{background:linear-gradient(90deg,#111525dd,#0d1220dd);border-color:#282f46;backdrop-filter:blur(16px)}
+.card{border-color:#30334d;background:linear-gradient(145deg,#1b2032,#101521);box-shadow:0 10px 28px #0002;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-3px);border-color:#8c7bd1;box-shadow:0 16px 35px #5e4bb522}
+.chat{border-color:#34334f;background:linear-gradient(145deg,#131827,#0e1320);box-shadow:0 16px 42px #0003}
+.agentbar{background:radial-gradient(ellipse at 12% 50%,#7657c52b 0,transparent 56%),radial-gradient(ellipse at 92% 20%,#38c5d31c 0,transparent 40%),#111625;border-color:#30334d}
+.orb{background:radial-gradient(circle at 50% 50%,#fff 0 3%,#b6a3ff 6%,#55448d 22%,#172039 56%,#080b15 74%);box-shadow:0 0 0 1px #a99aff77,0 0 24px #927aff66,inset 0 0 14px #fff5}
+.orb:before{border-color:#a99aff}.orb:after{border-color:#58dce8}
+.orb-core{background:#fff;box-shadow:0 0 12px 5px #a99affaa}
+.nav button.mode-btn{border-color:#2b3045;background:linear-gradient(145deg,#1a2030,#101521)}
+.nav button.mode-btn:hover{border-color:#7567a7;background:linear-gradient(145deg,#25253b,#111827)}
+.nav button.mode-btn.active{box-shadow:inset 0 0 22px color-mix(in srgb,var(--mode) 14%,transparent),0 0 20px color-mix(in srgb,var(--mode) 15%,transparent)}
+.appearance-btn{border-color:#393d58;background:linear-gradient(130deg,#27213c,#17232d);color:#eeeaff}
+.send,.image-generate{background:linear-gradient(105deg,#a78bfa,#67dce7 62%,#f0a4d8);color:#101321;box-shadow:0 7px 22px #8d78ed22}
+.send:hover,.image-generate:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.msg.assistant{border-color:#30334b;background:linear-gradient(135deg,#202238,#121827)}
+.source-list{border-color:#4c4770;background:#171b2b}
+.source-list strong{color:#c9baff}.source-list a{color:#8de4ee}
+.image-studio{border-color:#49416b;background:radial-gradient(ellipse at 90% 0%,#8064d638,transparent 44%),radial-gradient(ellipse at 5% 100%,#36c8d01c,transparent 42%),linear-gradient(145deg,#1b1d31,#101522);box-shadow:0 18px 48px #0004}
+.image-studio h2{background:linear-gradient(100deg,#e4d9ff,#88e6eb);background-clip:text;-webkit-background-clip:text;color:transparent}
+@keyframes brandBreathe{0%,100%{box-shadow:0 0 15px #8d75ff20,inset 0 0 12px #58dce811}50%{box-shadow:0 0 25px #8d75ff44,inset 0 0 17px #58dce822}}
+@keyframes auroraDrift{0%,100%{background-position:0% 0%,100% 0%,0 0}50%{background-position:15% 8%,85% 12%,0 0}}
+@media(prefers-reduced-motion:no-preference){body{animation:auroraDrift 18s ease-in-out infinite}.mode-btn,.appearance-btn,.send,.image-generate{transition:transform .2s ease,filter .2s ease,background .2s ease,border-color .2s ease}}
+body[data-theme="light"]{--bg:#f3f4fb;--panel:#fff;--panel2:#eceefa;--line:#dfe1ef;--muted:#636b83;--text:#24243a;background:radial-gradient(ellipse at 8% -10%,#b5a0ff35,transparent 34%),radial-gradient(ellipse at 92% 0%,#83e3e535,transparent 30%),#f3f4fb}
+body[data-theme="light"] .side{background:linear-gradient(180deg,#ffffffed,#f5f6ffed)}
+body[data-theme="light"] .top{background:#ffffffd9}
+body[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#f1f2fc);border-color:#dfe1ef}
+body[data-theme="light"] .chat{background:linear-gradient(145deg,#fff,#f5f5fd)}
+body[data-theme="light"] .agentbar{background:radial-gradient(ellipse at 12% 50%,#b9a9f53d 0,transparent 56%),#f1f0fb}
+body[data-theme="light"] .nav button.mode-btn{background:linear-gradient(145deg,#fff,#f1f2fc)}
+body[data-theme="light"] .nav button.mode-btn.active{background:linear-gradient(145deg,#eee8ff,#e9fafa)}
+body[data-theme="light"] .msg.assistant{background:linear-gradient(135deg,#f1efff,#fff)}
+body[data-theme="light"] .image-studio{background:radial-gradient(ellipse at 90% 0%,#b7a2ff45,transparent 44%),linear-gradient(145deg,#fff,#f2f3fc)}
+@media(prefers-reduced-motion:reduce){.brand-mark,body{animation:none!important}.card,.mode-btn,.appearance-btn,.send,.image-generate{transition:none!important}}
+
+
+.image-library{margin:16px 0 24px;padding:18px;border:1px solid #33344e;border-radius:18px;background:linear-gradient(145deg,#151b2b,#101522)}
+.image-library h3{margin:0 0 5px;font-size:16px}
+.engine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.engine-card{display:flex;flex-direction:column;gap:6px;min-height:132px;padding:14px;border:1px solid #343951;border-radius:14px;background:linear-gradient(145deg,#20253a,#131927);color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.engine-card:hover{transform:translateY(-3px);border-color:#9b89dc;box-shadow:0 12px 28px #7562c222}
+.engine-card strong{font-size:13px}.engine-card small{color:var(--muted);font-size:11px;line-height:1.45}
+.engine-icon{font-size:20px;color:#bcaaff}.engine-tag{align-self:flex-start;margin-top:auto;padding:4px 7px;border-radius:20px;background:#a78bfa20;color:#cdbfff;font-size:9px}
+.engine-current{border-color:#5c527e;background:linear-gradient(145deg,#29223f,#151a29)}
+.image-library-link{display:inline-block;margin-top:12px;color:#8fe5eb;font-size:12px;text-decoration:none}
+.image-library-link:hover{text-decoration:underline}
+body[data-theme="light"] .image-library{background:linear-gradient(145deg,#fff,#f1f2fc);border-color:#dfe1ef}
+body[data-theme="light"] .engine-card{background:linear-gradient(145deg,#fff,#f1f2fc);border-color:#dfe1ef}
+body[data-theme="light"] .engine-current{background:linear-gradient(145deg,#eee8ff,#f1fbfb);border-color:#b8aedb}
+body[data-theme="light"] .engine-tag{color:#51447d}
+@media(max-width:540px){.engine-grid{grid-template-columns:1fr}.engine-card{min-height:110px}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
-<div class="brand"><b class="brand-logo">POC<span>ai</span></b><span class="brand-subtitle">PageOfContent</span></div>
+<div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div><b class="brand-logo">POC<span>ai</span></b><span class="brand-subtitle">PageOfContent</span></div></div>
 <div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav" aria-label="Choose an AI studio">
 <button class="mode-btn active" data-page="chat" aria-pressed="true"><span class="mode-icon">✳</span><span class="mode-label">AI Chat</span></button>
 <button class="mode-btn" data-page="content" aria-pressed="false"><span class="mode-icon">◆</span><span class="mode-label">Content</span></button>

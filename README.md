@@ -7,7 +7,7 @@ See [POC AI Technology & Build Plan](docs/POC-AI-TECH-PLAN.md) for the open-sour
 A standalone dark-mode creative AI workspace for the RXstarGaming ecosystem.
 
 ## Included in this starter
-- Responsive interface with seven workspace modes.
+- Responsive interface with seven active workspace modes plus a disabled `rePOCai` video-studio preview labeled Coming Soon.
 - Cloudflare Worker API endpoint at `/api/chat`.
 - Workers AI binding for text chat.
 - D1 schema for future projects, conversations and messages.
@@ -42,3 +42,12 @@ Connect the GitHub repository to Cloudflare Workers & Pages, select the reposito
 - Optional model variables can be configured as `AI_MODEL_CHAT`, `AI_MODEL_CONTENT`, `AI_MODEL_DESIGN`, `AI_MODEL_CHARACTER`, `AI_MODEL_GAMING`, `AI_MODEL_WORKSPACE`, and `AI_MODEL_CODE`. If unset, each studio uses `AI_MODEL`. All modes remain one POC AI product.
 
 These changes do not yet add web search, image generation, login, persistent conversation memory, or production rate limiting. Do not advertise those as available until implemented and tested.
+
+
+## rePOCai — coming soon
+
+rePOCai is the planned video creation and automation studio inside the single POC AI product. The current interface contains only a lightweight animated Coming Soon navigation tile; no video-generation or publishing functionality is implemented yet.
+
+Revid.ai is a product reference for studying prompt/script-to-video workflows, scene assembly, voiceover, captions, editing, automation, and publishing concepts. It is a reference for product research—not a source to copy. Before adopting any third-party code, API, model, or asset, verify its current public availability, licence, terms, API access, and cost. Keep provider integrations modular and require approval before enabling paid services.
+
+Research notes and implementation constraints live in [the technology plan](docs/POC-AI-TECH-PLAN.md).

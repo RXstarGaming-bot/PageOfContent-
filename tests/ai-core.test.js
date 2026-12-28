@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildMessages, getModelForMode, getReplyText, validateChatBody } from "../src/ai-core.js";
+import { buildMessages, getModelForMode, getReplyText, isDisallowedSearchIntent, shouldSearchWeb, validateChatBody } from "../src/ai-core.js";
 
 test("validates and defaults studio mode", () => {
   assert.equal(validateChatBody({ message: "hello" }).mode, "chat");
@@ -64,4 +64,13 @@ test("rejects oversized conversation history", () => {
     message: "hello",
     history: [{ role: "user", content: "x".repeat(4001) }]
   }).error);
+});
+
+test("automatically identifies live-research questions but blocks explicit-content discovery", () => {
+  assert.equal(shouldSearchWeb("Who's Mia Khalifa"), true);
+  assert.equal(shouldSearchWeb("Lunabarbiedoll"), true);
+  assert.equal(shouldSearchWeb("Hi"), false);
+  assert.equal(shouldSearchWeb("Angela White sucking dick"), false);
+  assert.equal(isDisallowedSearchIntent("Find porn videos"), true);
+  assert.equal(isDisallowedSearchIntent("Explain the history of the adult entertainment industry"), false);
 });

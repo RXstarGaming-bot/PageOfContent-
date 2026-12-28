@@ -29,3 +29,14 @@ test("extracts common Workers AI response shapes", () => {
   assert.equal(getReplyText({ result: { response: "Hello" } }), "Hello");
   assert.equal(getReplyText({ choices: [{ message: { content: "Hello" } }] }), "Hello");
 });
+
+test("rejects oversized conversation history", () => {
+  assert.ok(validateChatBody({
+    message: "hello",
+    history: Array.from({ length: 21 }, () => ({ role: "user", content: "x" }))
+  }).error);
+  assert.ok(validateChatBody({
+    message: "hello",
+    history: [{ role: "user", content: "x".repeat(4001) }]
+  }).error);
+});

@@ -399,6 +399,7 @@ function setMode(next){
  document.querySelector("#welcome p").textContent="A focused space for "+labels[mode].toLowerCase()+". Let's make something useful.";
  renderModeSuggestions();
  const imageStudio=document.querySelector("#imageStudio");if(imageStudio)imageStudio.hidden=mode!=="design";
+  const imageLibrary=document.querySelector("#imageLibrary");if(imageLibrary)imageLibrary.hidden=mode!=="design";
  history.length=0;messages.innerHTML="";add("You're now in "+labels[mode]+". What would you like to work on?","assistant");
 }
 document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;setMode(b.dataset.page);closeDrawer();});

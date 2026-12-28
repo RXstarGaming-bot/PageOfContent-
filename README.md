@@ -32,3 +32,13 @@ Connect the GitHub repository to Cloudflare Workers & Pages, select the reposito
 - Image generation, web research, specialist agents and YouTube/other account integrations are not connected yet; see the technology plan before adopting services.
 - Free-plan quotas apply. Do not enable paid usage without reviewing pricing and setting limits.
 - The application is designed for lawful, original, non-explicit creative use and does not bypass platform safeguards.
+
+
+## Original POC AI core
+
+- `src/ai-core.js` contains POC AI's own studio-role routing, unified identity instructions, message validation, optional per-studio model selection, and response-shape normalization.
+- `src/index.js` uses that core in the Cloudflare Worker and falls back to the default configured Workers AI model if an optional specialist model fails.
+- `tests/ai-core.test.js` covers core validation, model selection, history handling, and common response formats. Run with `npm test` after installing dependencies.
+- Optional model variables can be configured as `AI_MODEL_CHAT`, `AI_MODEL_CONTENT`, `AI_MODEL_DESIGN`, `AI_MODEL_CHARACTER`, `AI_MODEL_GAMING`, `AI_MODEL_WORKSPACE`, and `AI_MODEL_CODE`. If unset, each studio uses `AI_MODEL`. All modes remain one POC AI product.
+
+These changes do not yet add web search, image generation, login, persistent conversation memory, or production rate limiting. Do not advertise those as available until implemented and tested.

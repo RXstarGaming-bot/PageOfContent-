@@ -42,18 +42,11 @@ Generated output is returned to the browser as a data URL. This first version do
 This is an initial text-to-image implementation, not an image editor, reference-image workflow, or multi-model marketplace. Model terms and output rights remain subject to the model provider's current licence and terms.
 
 
-## Image engine directory
+## POCai creative image tools
 
-The Image & Design studio includes a small directory of general-purpose creative engines:
+The Image & Design interface presents four non-explicit workflows: the integrated FLUX.1 schnell endpoint, fantasy and environment concept prompts, original character and illustration prompts, and non-sexual 3D/game concept prompts.
 
-- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) — modular, node-based workflows.
-- [Fooocus](https://github.com/lllyasviel/Fooocus) — simplified Stable Diffusion XL interface.
-- [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) — extensible community interface.
-- POCai FLUX.1 schnell — the integrated model endpoint, disabled pending billing review.
-
-These are general-purpose tools for non-explicit creative work. POCai does not operate the third-party tools or guarantee their current availability, hardware requirements, licences, privacy practices, terms, or prices. Users must review the official project documentation before installing or using them.
-
-POCai does not provide a directory of pornography generators, explicit-content services, or tools intended to create sexual imagery. The image studio is designed for non-explicit fantasy, anime, original characters, gaming art, illustration, and 3D concepts.
+Additional model providers will be considered only after reviewing safety, licensing, privacy, hardware requirements, and total cost. POCai does not provide a directory of pornography generators or tools intended to create explicit sexual imagery.
 
 ## Visual identity refresh
 

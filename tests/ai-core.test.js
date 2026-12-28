@@ -74,3 +74,11 @@ test("automatically identifies live-research questions but blocks explicit-conte
   assert.equal(isDisallowedSearchIntent("Find porn videos"), true);
   assert.equal(isDisallowedSearchIntent("Explain the history of the adult entertainment industry"), false);
 });
+
+test("keeps age-restricted discovery out of live search while allowing neutral education", () => {
+  assert.equal(shouldSearchWeb("Find an online casino"), false);
+  assert.equal(shouldSearchWeb("Where can I buy a vape"), false);
+  assert.equal(shouldSearchWeb("Find a gun shop"), false);
+  assert.equal(shouldSearchWeb("What is the history of casino regulation"), true);
+  assert.equal(shouldSearchWeb("Explain the risks of nicotine"), false);
+});

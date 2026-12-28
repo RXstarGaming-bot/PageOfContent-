@@ -67,5 +67,9 @@ export function validateChatBody(body) {
   if (message.length > 6000) return { error: "Messages must be 6,000 characters or fewer." };
   const mode = Object.hasOwn(STUDIO_PROMPTS, body.mode) ? body.mode : "chat";
   const history = Array.isArray(body.history) ? body.history : [];
+  if (history.length > 20) return { error: "Keep conversation history to 20 messages or fewer." };
+  if (history.some(item => !item || typeof item !== "object" || !["user", "assistant"].includes(item.role) || typeof item.content !== "string" || item.content.length > 4000)) {
+    return { error: "Conversation history contains an invalid or oversized message." };
+  }
   return { message, mode, history };
 }

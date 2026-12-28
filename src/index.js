@@ -14,7 +14,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/health") return json({ ok: true, app: "PageOfContent POC AI", aiConfigured: Boolean(env.AI), databaseConfigured: Boolean(env.DB), storageConfigured: Boolean(env.ASSETS_BUCKET) });
+    if (url.pathname === "/api/health") return json({ ok: true, app: "PageOfContent POC AI", aiConfigured: Boolean(env.AI), databaseConfigured: Boolean(env.DB) });
     if (url.pathname === "/api/chat" && request.method === "POST") {
       if (!env.AI) return json({ error: "AI is not configured yet. Enable Workers AI and add the AI binding." }, 503);
       let body;

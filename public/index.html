@@ -53,6 +53,16 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 }
 @media(min-width:721px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* rePOCai preview tile — intentionally disabled until the video studio is built */
+.nav button.repocai-btn,.nav button.repocai-btn:disabled{--mode:#a9e9ff;position:relative;overflow:hidden;isolation:isolate;cursor:not-allowed;opacity:1;color:#f5f7ff;border:1px solid transparent;background:linear-gradient(135deg,#17202b,#171326 55%,#21182b) padding-box,linear-gradient(115deg,#8ce8ff,#a99bff,#f2a9dc,#9de8c7,#8ce8ff) border-box;background-size:100% 100%,240% 240%;animation:repocaiGlow 9s ease-in-out infinite}
+.nav button.repocai-btn:disabled{filter:none}
+.nav button.repocai-btn .mode-icon{color:#c6f4ff;text-shadow:0 0 12px #8ce8ff88}
+.nav button.repocai-btn .mode-label{color:#fff}
+.coming-soon{font-size:8px;line-height:1;letter-spacing:1.1px;font-weight:800;color:#d9d0ff;border:1px solid #c5b5ff66;background:#b5a5ff18;border-radius:20px;padding:3px 6px}
+@keyframes repocaiGlow{0%,100%{background-position:0 0,0% 50%;box-shadow:0 0 0 #9b8cff00}50%{background-position:0 0,100% 50%;box-shadow:0 0 18px #9b8cff22}}
+@media(prefers-reduced-motion:reduce){.nav button.repocai-btn{animation:none}}
+
 </style>
 </head>
 <body>
@@ -67,6 +77,7 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 <button class="mode-btn" data-page="gaming" aria-pressed="false"><span class="mode-icon">▣</span><span class="mode-label">Gaming & Anime</span></button>
 <button class="mode-btn" data-page="workspace" aria-pressed="false"><span class="mode-icon">▦</span><span class="mode-label">Workspace</span></button>
 <button class="mode-btn" data-page="code" aria-pressed="false"><span class="mode-icon">⌘</span><span class="mode-label">Website & Code</span></button>
+<button class="mode-btn repocai-btn" type="button" disabled aria-disabled="true" aria-label="rePOCai video studio, coming soon"><span class="mode-icon">▶</span><span class="mode-label">rePOCai</span><span class="coming-soon">COMING SOON</span></button>
 </nav></div>
 <div class="side-foot">Independent project · RXstarGaming ecosystem<br>Original content. Respectful and safe use.</div>
 </aside>

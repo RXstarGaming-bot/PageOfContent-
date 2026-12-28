@@ -1,0 +1,16 @@
+{
+  "name": "pageofcontent-poc-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create pageofcontent-db",
+    "db:init": "wrangler d1 execute pageofcontent-db --remote --file=./schema.sql",
+    "r2:create": "wrangler r2 bucket create pageofcontent-assets"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

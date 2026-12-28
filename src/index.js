@@ -130,13 +130,22 @@ export default {
       try {
         const result = await env.AI.run(IMAGE_MODEL, {
           prompt: input.prompt,
-          steps: 4,
-          seed: Math.floor(Math.random() * 2147483647)
+          steps: 4
         });
         if (typeof result?.image !== "string" || !result.image) {
           return json({ error: "The image model returned no image. Please try again.", code: "EMPTY_IMAGE_RESPONSE" }, 502);
         }
-        return json({ image: result.image, mimeType: "image/jpeg", model: IMAGE_MODEL });
+        const binary = atob(result.image);
+        const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+        return new Response(bytes, {
+          status: 200,
+          headers: {
+            "content-type": "image/jpeg",
+            "cache-control": "no-store",
+            "x-content-type-options": "nosniff",
+            "x-pocai-image-model": IMAGE_MODEL
+          }
+        });
       } catch (error) {
         console.error("POCai image generation failed", { name: error?.name || "Error" });
         return json({ error: "Image generation is temporarily unavailable or the account's Workers AI allowance has been reached.", code: "IMAGE_GENERATION_FAILED" }, 502);

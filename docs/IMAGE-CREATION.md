@@ -40,3 +40,21 @@ Generated output is returned to the browser as a data URL. This first version do
 - `tests/image-core.test.js` and `tests/worker-security.test.js`: validation and route tests.
 
 This is an initial text-to-image implementation, not an image editor, reference-image workflow, or multi-model marketplace. Model terms and output rights remain subject to the model provider's current licence and terms.
+
+
+## Image engine directory
+
+The Image & Design studio includes a small directory of general-purpose creative engines:
+
+- [ComfyUI](https://github.com/comfyanonymous/ComfyUI) — modular, node-based workflows.
+- [Fooocus](https://github.com/lllyasviel/Fooocus) — simplified Stable Diffusion XL interface.
+- [Stable Diffusion WebUI](https://github.com/AUTOMATIC1111/stable-diffusion-webui) — extensible community interface.
+- POCai FLUX.1 schnell — the integrated model endpoint, disabled pending billing review.
+
+These are general-purpose tools for non-explicit creative work. POCai does not operate the third-party tools or guarantee their current availability, hardware requirements, licences, privacy practices, terms, or prices. Users must review the official project documentation before installing or using them.
+
+POCai does not provide a directory of pornography generators, explicit-content services, or tools intended to create sexual imagery. The image studio is designed for non-explicit fantasy, anime, original characters, gaming art, illustration, and 3D concepts.
+
+## Visual identity refresh
+
+The Image & Design workspace and shared shell now use a POCai Aurora palette: deep navy surfaces, violet/cyan/pink accents, soft ambient gradients, a refreshed brand mark, and restrained hover/entry motion. Dark and light appearance settings remain supported. Motion respects the user's reduced-motion preference.

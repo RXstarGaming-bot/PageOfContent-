@@ -142,9 +142,11 @@ test("enabled image generation returns a generated image", async () => {
     AI: { run: async (name, options) => { model = name; assert.equal(options.steps, 4); return { image: "aGVsbG8=" }; } }
   });
   const response = await worker.fetch(postImage(JSON.stringify({ prompt: "A floating fantasy city" })), env);
-  const data = await response.json();
+  const imageBytes = new Uint8Array(await response.arrayBuffer());
   assert.equal(response.status, 200);
-  assert.equal(data.image, "aGVsbG8=");
+  assert.equal(response.headers.get("content-type"), "image/jpeg");
+  assert.equal(response.headers.get("x-pocai-image-model"), "@cf/black-forest-labs/flux-1-schnell");
+  assert.deepEqual(Array.from(imageBytes), [104, 101, 108, 108, 111]);
   assert.equal(model, "@cf/black-forest-labs/flux-1-schnell");
 });
 

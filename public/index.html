@@ -338,6 +338,7 @@ document.querySelector("#infoClose").addEventListener("click",()=>document.query
 document.querySelector("#infoOverlay").addEventListener("click",e=>{if(e.target.id==="infoOverlay")e.currentTarget.classList.remove("open")});
 document.querySelector("#blockchainBtn").addEventListener("click",()=>alert("POCai Blockchain is a future concept. No wallet, exchange or crypto transactions are available."));
 renderHistory();
+renderModeSuggestions();
 
 /* Local appearance preferences: no account data or external requests */
 const appearanceKey="pocai_appearance_v1";
@@ -350,6 +351,8 @@ function loadAppearance(){
  const shape=shapeNames.includes(saved.shape)?saved.shape:"rounded";
  document.body.dataset.theme=theme;
  document.body.dataset.shape=shape;
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ if(themeMeta)themeMeta.content=theme==="light"?"#f4f5fa":"#090909";
  updateAppearanceButtons();
 }
 function saveAppearance(){
@@ -364,6 +367,8 @@ function updateAppearanceButtons(){
 }
 document.querySelector("#themeToggle").addEventListener("click",()=>{
  document.body.dataset.theme=document.body.dataset.theme==="dark"?"light":"dark";
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ if(themeMeta)themeMeta.content=document.body.dataset.theme==="light"?"#f4f5fa":"#090909";
  saveAppearance();updateAppearanceButtons();
 });
 document.querySelector("#shapeToggle").addEventListener("click",()=>{

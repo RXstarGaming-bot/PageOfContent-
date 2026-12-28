@@ -28,7 +28,7 @@ const BASE_IDENTITY = [
 
 // Search only when the request is likely to need current facts or identify an unfamiliar public entity.
 // Explicit sexual-content discovery is never sent to the search provider.
-const RESTRICTED_SEARCH_INTENT = /\\b(?:porn(?:ography)?|xxx|nudes?|blow\\s*job|oral\\s+sex|sucking\\s+\\w+|explicit\\s+(?:photos?|images?|videos?)|sex\\s+(?:videos?|pics?|images?|content))\\b/i;
+const RESTRICTED_SEARCH_INTENT = /\b(?:porn(?:ography)?|xxx|nudes?|blow\s*job|oral\s+sex|sucking\s+\w+|explicit\s+(?:photos?|images?|videos?)|sex\s+(?:videos?|pics?|images?|content))\b/i;
 export function isDisallowedSearchIntent(message) {
   return RESTRICTED_SEARCH_INTENT.test(String(message || ""));
 }
@@ -36,9 +36,9 @@ export function isDisallowedSearchIntent(message) {
 export function shouldSearchWeb(message) {
   const query = String(message || "").trim();
   if (!query || isDisallowedSearchIntent(query)) return false;
-  if (/\\b(?:who\\s+is|who's|what\\s+is|tell\\s+me\\s+about|latest|current|today|recent|news|update|price|release\\s+date|when\\s+does)\\b/i.test(query)) return true;
+  if (/\b(?:who\s+is|who's|what\s+is|tell\s+me\s+about|latest|current|today|recent|news|update|price|release\s+date|when\s+does)\b/i.test(query)) return true;
   // A single unfamiliar handle/name is a common identity lookup, not a greeting.
-  if (/^@?[\\p{L}\\p{N}][\\p{L}\\p{N}._'-]{2,39}$/u.test(query)) return true;
+  if (/^@?[\p{L}\p{N}][\p{L}\p{N}._'-]{2,39}$/u.test(query)) return true;
   return false;
 }
 

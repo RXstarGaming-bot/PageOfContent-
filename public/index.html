@@ -237,7 +237,7 @@ body[data-theme="light"] .image-presets button,body[data-theme="light"] .image-d
 <div class="side-section"><div class="nav-label">YOUR CHATS</div><button class="side-action" type="button" id="newChatBtn">＋ New chat</button><div id="historyList" class="history-list"><div class="history-empty">Your recent chats will appear here.</div></div></div>
 <div class="side-section"><div class="nav-label">EXPLORE</div><button class="side-action" type="button" id="aboutBtn">ⓘ About POCai</button><button class="side-action blockchain-action" type="button" id="blockchainBtn"><span>⛓ Blockchain</span><span class="coming-soon">COMING SOON</span></button></div>
 <div class="side-section"><div class="nav-label">PROJECT & POLICIES</div><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-" target="_blank" rel="noopener">↗ POCai · GitHub</a><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/POCAI-TERMS-AND-POLICIES.md" target="_blank" rel="noopener">▤ POCai Terms & Policies</a>
-<a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/IMAGE-CREATION.md" target="_blank" rel="noopener">✧ POCai Image Creation · GitHub</a></div>
+<a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/tree/cloudflare-agents-foundation/image-creation" target="_blank" rel="noopener">✧ POCai Image Creation · GitHub</a></div>
 <div class="side-foot">Made by Mohamed Arbi Zammeli<br>PageOfContent · POCai</div>
 </aside>
 <div class="drawer-shade" id="drawerShade"></div>
@@ -266,7 +266,7 @@ body[data-theme="light"] .image-presets button,body[data-theme="light"] .image-d
 <button type="button" data-image-prompt="A premium non-sexual 3D render of a futuristic vehicle, studio lighting, detailed materials, clean composition.">◈ 3D render</button>
 </div>
 <div class="image-actions">
-<button class="image-generate" id="generateImageBtn" type="button">✧ Generate image</button>
+<button class="image-generate" id="generateImageBtn" type="button" disabled>✧ Generate image</button>
 <span class="image-status" id="imageStatus" role="status">Image generation is currently disabled while account usage and billing are reviewed.</span>
 </div>
 <div class="image-preview" id="imagePreview" hidden>
@@ -371,6 +371,19 @@ const generateImageBtn=document.querySelector("#generateImageBtn");
 const imagePreview=document.querySelector("#imagePreview");
 const generatedImage=document.querySelector("#generatedImage");
 const downloadImage=document.querySelector("#downloadImage");
+async function refreshImageAvailability(){
+ try{
+  const response=await fetch("/api/health",{cache:"no-store"});
+  const data=await response.json();
+  const enabled=Boolean(response.ok&&data.capabilities&&data.capabilities.imageGeneration);
+  generateImageBtn.disabled=!enabled;
+  imageStatus.textContent=enabled?"Ready · FLUX.1 schnell is connected.":"Image generation is disabled until account usage and billing are reviewed.";
+ }catch(error){
+  generateImageBtn.disabled=true;
+  imageStatus.textContent="Image generation status could not be checked.";
+ }
+}
+refreshImageAvailability();
 document.querySelector("#imageStudio").addEventListener("click",e=>{
  const preset=e.target.closest("button[data-image-prompt]");
  if(preset){imagePrompt.value=preset.dataset.imagePrompt;imagePrompt.focus();}

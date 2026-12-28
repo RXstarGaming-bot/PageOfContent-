@@ -97,3 +97,25 @@ Open-source code can remove software licence fees, but it does not remove hostin
 5. Add provider abstraction and a single research/search integration.
 6. Add visual generation only after confirming a no-cost/acceptable-cost provider and compute path.
 
+
+
+## rePOCai — planned video creation and automation studio
+
+Status: **Coming Soon — planning and research only.** The existing UI may show a disabled, softly animated, multicolour rePOCai tile. Do not imply video generation, editing, rendering, scheduling, or publishing is available until each capability is implemented and tested.
+
+### Product direction
+
+- Keep rePOCai inside the single POC AI product and unified interface; it is not a separate product or paid tier.
+- Target workflows: idea/script to video, text/image-to-video through approved providers, storyboard and scene planning, voiceover, captions, timeline assembly, editing, export, and user-approved publishing/automation.
+- Use lightweight, smooth UI animation and respect reduced-motion preferences.
+- Keep video providers behind modular adapters. Expose provider availability, quotas, pricing, and limitations honestly; never enable paid generation without the owner's explicit approval.
+
+### Revid.ai research reference
+
+Treat [Revid.ai](https://www.revid.ai/) as a leading product example for studying the user experience and workflow of automated short-form video creation. In future research, investigate only publicly available information: product pages, documentation, API/MCP/CLI availability, public repositories, published integrations, pricing/quotas, terms, and official announcements. Re-check details because availability and pricing can change.
+
+Do not assume Revid.ai's proprietary application, models, or cloud backend source code is public. Do not copy proprietary code, assets, prompts, or branding. Reuse only components whose public licence and terms permit the intended use, preserving required notices and attribution. Distinguish an official API from a community wrapper or unofficial integration.
+
+### Implementation gate
+
+Before building the full studio, prepare a capability matrix covering script-to-video, scene generation, image/video models, voice, captions, editing/rendering, automation, publishing, API access, licensing, hosting requirements, and total cost. Prefer a free-first path, but do not describe GPU inference, storage, bandwidth, or third-party APIs as free without verified limits. Keep the initial UI placeholder disabled until a real workflow is ready.

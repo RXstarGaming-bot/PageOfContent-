@@ -12,14 +12,52 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 .agentbar{display:flex;align-items:center;gap:13px;padding:15px 18px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 12% 50%,#1b1b1b 0,transparent 55%),#101010}.orb{width:54px;height:54px;flex:0 0 54px;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#f4f4f4 0 3%,#a9a9a9 5%,#353535 20%,#101010 55%,#050505 72%);box-shadow:0 0 0 1px #555,0 0 22px #aaa4,inset 0 0 14px #fff5}.orb:before,.orb:after{content:"";position:absolute;inset:-5px;border:1px solid #aaa;border-radius:50%;opacity:.65;animation:orbit 7s linear infinite}.orb:after{inset:5px;border-color:#fff;opacity:.45;animation:orbit 4s linear infinite reverse}.orb-core{width:8px;height:8px;border-radius:50%;background:white;box-shadow:0 0 12px 5px #fff9}.agentbar.thinking .orb{animation:orbPulse 1s ease-in-out infinite;box-shadow:0 0 0 1px #ddd,0 0 34px #fff9,inset 0 0 20px #fff8}.agentbar.thinking .orb:before{animation-duration:1.2s}.agentbar.thinking .orb:after{animation-duration:.8s}.agent-title{font-size:13px;font-weight:700;letter-spacing:.4px}.agent-status{font-size:11px;color:var(--muted);margin-top:2px}.msg.assistant{border:1px solid #292929;background:linear-gradient(135deg,#1c1c1c,#111)}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes orbPulse{50%{transform:scale(1.07);filter:brightness(1.5)}}
 @media(max-width:720px){.app{display:flex;flex-direction:column;min-height:100dvh}.side{position:sticky;top:0;z-index:5;padding:9px 10px 8px;gap:6px}.brand b{font-size:17px}.brand span{font-size:9px;letter-spacing:1.5px}.nav{display:flex;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{font-size:11px;padding:8px 10px}.main{min-height:0;flex:1}.top{height:42px;padding:0 13px}.content{display:flex;flex-direction:column;padding:12px 10px 22px;gap:12px}.chat{order:0;display:flex;flex-direction:column;min-height:calc(100dvh - 175px)}.agentbar{padding:10px 12px}.orb{width:46px;height:46px;flex-basis:46px}.messages{order:1;flex:1;min-height:180px;max-height:none;padding:13px;gap:10px}.msg{max-width:92%;font-size:14px}.composer{order:2;position:sticky;bottom:0;background:#101010;padding:9px;gap:7px}.composer textarea{min-height:46px;font-size:14px}.send{padding:0 13px}.welcome{order:1;padding:8px 4px}.welcome h1{font-size:30px}.welcome p{font-size:13px;margin:8px 0}.cards{order:2;grid-template-columns:1fr 1fr;gap:8px;margin:0}.card{padding:12px;min-height:94px}.card b{font-size:13px}.card p{font-size:11px}.note{font-size:10px;margin:0 3px}}
 @media(max-width:720px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:2;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:8px}.brand{padding:3px 7px 8px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:8px 10px;font-size:12px}.top{height:52px;padding:0 16px}.content{padding:28px 16px}.cards{grid-template-columns:1fr}.messages{max-height:48vh}}
+
+/* Studio selector: real buttons, not text tabs */
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.nav button.mode-btn{min-width:0;min-height:82px;padding:10px 7px;border:1px solid #292929;border-radius:13px;background:linear-gradient(145deg,#191919,#101010);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#c9c9c9;transition:border-color .2s,background .2s,transform .2s}
+.nav button.mode-btn:hover{transform:translateY(-2px);border-color:#666;background:#202020}
+.nav button.mode-btn.active{border-color:var(--mode);background:linear-gradient(145deg,color-mix(in srgb,var(--mode) 18%,#171717),#101010);color:#fff;box-shadow:inset 0 0 18px color-mix(in srgb,var(--mode) 12%,transparent),0 0 16px color-mix(in srgb,var(--mode) 13%,transparent)}
+.mode-icon{font-size:22px;line-height:1;color:var(--mode)}
+.mode-label{font-size:11px;line-height:1.2;font-weight:650}
+.agentbar{--mode:#a78bfa;--mode2:#45d8e8;--mode3:#f0a2dc}
+.agentbar[data-mode="chat"]{--mode:#b39aff;--mode2:#64e4dc;--mode3:#ff9bd2}
+.agentbar[data-mode="content"]{--mode:#55aaff;--mode2:#eaf5ff;--mode3:#6f8fff}
+.agentbar[data-mode="design"]{--mode:#ffd34e;--mode2:#fff7d6;--mode3:#ff9f43}
+.agentbar[data-mode="character"]{--mode:#d78cff;--mode2:#ff9bcf;--mode3:#8d9dff}
+.agentbar[data-mode="gaming"]{--mode:#4ce0c1;--mode2:#8de8ff;--mode3:#b3ff76}
+.agentbar[data-mode="workspace"]{--mode:#7bd69a;--mode2:#b5f3dd;--mode3:#83b9ff}
+.agentbar[data-mode="code"]{--mode:#62d7ff;--mode2:#9cafff;--mode3:#e5f5ff}
+.orb{isolation:isolate;overflow:visible;background:radial-gradient(circle at 34% 28%,#fff 0 2%,var(--mode2) 4%,transparent 18%),radial-gradient(circle at 68% 70%,var(--mode3),transparent 29%),radial-gradient(circle at 50% 50%,var(--mode) 0 12%,#252533 38%,#09090d 72%);box-shadow:0 0 0 1px color-mix(in srgb,var(--mode) 65%,#fff),0 0 25px color-mix(in srgb,var(--mode) 35%,transparent),inset -8px -9px 16px #000b,inset 5px 5px 15px #fff5}
+.orb:before{inset:-5px;border:2px solid transparent;border-top-color:var(--mode2);border-right-color:var(--mode);box-shadow:0 0 12px color-mix(in srgb,var(--mode) 40%,transparent)}
+.orb:after{inset:7px;border:1px solid var(--mode3);box-shadow:inset 0 0 13px color-mix(in srgb,var(--mode3) 45%,transparent),0 0 12px color-mix(in srgb,var(--mode2) 25%,transparent)}
+.orb-core{width:11px;height:11px;background:radial-gradient(circle at 35% 30%,white,var(--mode2) 48%,var(--mode));box-shadow:0 0 10px 5px color-mix(in srgb,var(--mode2) 55%,transparent),0 0 22px var(--mode)}
+.agentbar.thinking .orb{box-shadow:0 0 0 1px var(--mode),0 0 38px color-mix(in srgb,var(--mode) 70%,transparent),inset -8px -9px 16px #000b,inset 5px 5px 15px #fff8}
+.agent-title{color:var(--mode2)}
+@media(max-width:720px){
+ .side{padding:9px 10px 10px;gap:8px}
+ .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:6px}
+ .nav button.mode-btn{min-height:62px;padding:6px 3px;gap:4px;border-radius:10px;white-space:normal}
+ .mode-icon{font-size:19px}.mode-label{font-size:9px}
+ .brand{padding:3px 5px 5px}
+ .content{padding:13px 10px 20px}
+}
+@media(min-width:721px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
 <div class="brand"><b>PageOfContent</b><span>POC AI · CREATIVE INTELLIGENCE</span></div>
-<div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav">
-<button class="active" data-page="chat">✳ AI Chat</button><button data-page="content">▤ Content Studio</button><button data-page="design">▧ Image & Design</button><button data-page="character">◇ Character Creator</button><button data-page="gaming">▣ Gaming & Anime</button><button data-page="workspace">▦ Personal Workspace</button><button data-page="code">⌘ Website & Code</button>
+<div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav" aria-label="Choose an AI studio">
+<button class="mode-btn active" data-page="chat" aria-pressed="true"><span class="mode-icon">✳</span><span class="mode-label">AI Chat</span></button>
+<button class="mode-btn" data-page="content" aria-pressed="false"><span class="mode-icon">◆</span><span class="mode-label">Content</span></button>
+<button class="mode-btn" data-page="design" aria-pressed="false"><span class="mode-icon">✧</span><span class="mode-label">Image & Design</span></button>
+<button class="mode-btn" data-page="character" aria-pressed="false"><span class="mode-icon">◇</span><span class="mode-label">Character</span></button>
+<button class="mode-btn" data-page="gaming" aria-pressed="false"><span class="mode-icon">▣</span><span class="mode-label">Gaming & Anime</span></button>
+<button class="mode-btn" data-page="workspace" aria-pressed="false"><span class="mode-icon">▦</span><span class="mode-label">Workspace</span></button>
+<button class="mode-btn" data-page="code" aria-pressed="false"><span class="mode-icon">⌘</span><span class="mode-label">Website & Code</span></button>
 </nav></div>
 <div class="side-foot">Independent project · RXstarGaming ecosystem<br>Original content. Respectful and safe use.</div>
 </aside>
@@ -34,7 +72,7 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 <div class="card"><span>⌘</span><b>Make a website</b><p>Plan, write and troubleshoot your next web project.</p></div>
 </div>
 <div class="chat">
-<div class="agentbar" id="agentbar"><div class="orb" aria-hidden="true"><div class="orb-core"></div></div><div><div class="agent-title">POC AI · INTELLIGENCE CORE</div><div class="agent-status" id="agentstatus">Online · Ready to assist</div></div></div>
+<div class="agentbar" id="agentbar" data-mode="chat"><div class="orb" aria-hidden="true"><div class="orb-core"></div></div><div><div class="agent-title">POC AI · INTELLIGENCE CORE</div><div class="agent-status" id="agentstatus">Online · Ready to assist</div></div></div>
 <div class="messages" id="messages"><div class="msg assistant">Hello. I’m POC AI. What are we working on?</div></div>
 <form class="composer" id="form"><textarea id="prompt" placeholder="Message POC AI…" maxlength="6000" required></textarea><button class="send" id="send">Send ↗</button></form>
 </div>
@@ -48,7 +86,7 @@ const prompts={chat:"You are POC AI, a helpful creative assistant. Be clear, pra
 let mode="chat";
 const messages=document.querySelector("#messages"),promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),agentbar=document.querySelector("#agentbar"),agentstatus=document.querySelector("#agentstatus");
 const history=[];
-document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;mode=b.dataset.page;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelector("#crumb").textContent=labels[mode]+" / POC AI";document.querySelector("#welcome h1").textContent=labels[mode];document.querySelector("#welcome p").textContent="A focused workspace for "+labels[mode].toLowerCase()+". Ask POC AI to help you get started.";document.querySelector("#cards").classList.toggle("hidden",mode!=="chat");history.length=0;messages.innerHTML="";add("You are now in "+labels[mode]+". What would you like to create?","assistant");});
+document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;mode=b.dataset.page;document.querySelectorAll(".nav button").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});agentbar.dataset.mode=mode;document.querySelector("#crumb").textContent=labels[mode]+" / POC AI";document.querySelector(".agent-title").textContent="POC AI · "+labels[mode].toUpperCase();agentstatus.textContent="Online · "+labels[mode]+" mode";document.querySelector("#welcome h1").textContent=labels[mode];document.querySelector("#welcome p").textContent="A focused workspace for "+labels[mode].toLowerCase()+". Ask POC AI to help you get started.";document.querySelector("#cards").classList.toggle("hidden",mode!=="chat");history.length=0;messages.innerHTML="";add("You are now in "+labels[mode]+". What would you like to create?","assistant");});
 function add(text,who){const el=document.createElement("div");el.className="msg "+who;el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el;}
 document.querySelector("#form").addEventListener("submit",async e=>{e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});promptBox.value="";send.disabled=true;agentbar.classList.add("thinking");agentstatus.textContent="Thinking · processing your message";const wait=add("Thinking…","assistant");try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,history:history.slice(-12)})});const data=await r.json();if(!r.ok)throw new Error(data.error||"AI request failed ("+r.status+")");const answer=data.reply||"I couldn't form a response. Please try again.";wait.textContent=answer;history.push({role:"assistant",content:answer});}catch(err){wait.textContent="I couldn't reach a working AI response: "+err.message;}finally{agentbar.classList.remove("thinking");agentstatus.textContent="Online · Ready to assist";send.disabled=false;promptBox.focus();}});</script>
 </body></html>

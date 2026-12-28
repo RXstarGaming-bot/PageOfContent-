@@ -17,6 +17,16 @@
       "database_id": "c80e1ba2-9c4b-4c1a-8d01-f72b03ac251e"
     }
   ],
+  "ratelimits": [
+    {
+      "name": "CHAT_LIMITER",
+      "namespace_id": "824701",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
+  ],
   "vars": {
     "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it"
   }

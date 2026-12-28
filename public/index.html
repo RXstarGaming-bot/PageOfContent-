@@ -8,43 +8,630 @@
 :root{color-scheme:dark;--bg:#090909;--panel:#111;--panel2:#171717;--line:#292929;--muted:#969696;--text:#f5f5f5;--accent:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{border-right:1px solid var(--line);padding:22px 14px;background:#0c0c0c;display:flex;flex-direction:column;gap:22px}.brand{padding:4px 10px 18px}.brand b{font-size:19px;letter-spacing:-.7px}.brand span{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:4px}.nav-label{color:#777;font-size:10px;letter-spacing:1.7px;padding:0 10px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#bbb;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer}.nav button:hover,.nav button.active{background:#202020;color:white}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:16px 10px;color:var(--muted);font-size:12px}.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.top small{color:var(--muted)}.pill{border:1px solid #333;border-radius:30px;padding:6px 11px;color:#ccc;font-size:11px}.content{width:min(900px,100%);margin:0 auto;padding:44px 28px;flex:1}.eyebrow{color:#999;font-size:11px;letter-spacing:2px;text-transform:uppercase}.welcome h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2px;line-height:1.08;margin:12px 0}.welcome p{color:var(--muted);max-width:580px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:30px 0}.card{border:1px solid var(--line);background:linear-gradient(145deg,#151515,#0e0e0e);border-radius:13px;padding:18px;min-height:116px}.card b{display:block;margin:8px 0 4px}.card p{margin:0;color:var(--muted);font-size:13px}.chat{border:1px solid var(--line);border-radius:14px;background:#101010;overflow:hidden}.messages{padding:18px;min-height:145px;max-height:42vh;overflow:auto;display:grid;gap:13px}.msg{max-width:85%;padding:12px 14px;border-radius:12px;background:#1c1c1c;white-space:pre-wrap}.msg.user{justify-self:end;background:#eee;color:#111}.composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:10px}.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:140px;background:#171717;border:1px solid #333;border-radius:10px;color:white;padding:12px;outline:none}.send{border:0;background:white;color:#111;font-weight:700;border-radius:10px;padding:0 18px;cursor:pointer}.send:disabled{opacity:.5}.note{color:#777;font-size:11px;margin:10px 3px}.panel{border:1px solid var(--line);border-radius:14px;padding:22px;background:#111}.panel h2{margin-top:0}.panel p{color:var(--muted)}.hidden{display:none!important}
+
+.agentbar{display:flex;align-items:center;gap:13px;padding:15px 18px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 12% 50%,#1b1b1b 0,transparent 55%),#101010}.orb{width:54px;height:54px;flex:0 0 54px;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#f4f4f4 0 3%,#a9a9a9 5%,#353535 20%,#101010 55%,#050505 72%);box-shadow:0 0 0 1px #555,0 0 22px #aaa4,inset 0 0 14px #fff5}.orb:before,.orb:after{content:"";position:absolute;inset:-5px;border:1px solid #aaa;border-radius:50%;opacity:.65;animation:orbit 7s linear infinite}.orb:after{inset:5px;border-color:#fff;opacity:.45;animation:orbit 4s linear infinite reverse}.orb-core{width:8px;height:8px;border-radius:50%;background:white;box-shadow:0 0 12px 5px #fff9}.agentbar.thinking .orb{animation:orbPulse 1s ease-in-out infinite;box-shadow:0 0 0 1px #ddd,0 0 34px #fff9,inset 0 0 20px #fff8}.agentbar.thinking .orb:before{animation-duration:1.2s}.agentbar.thinking .orb:after{animation-duration:.8s}.agent-title{font-size:13px;font-weight:700;letter-spacing:.4px}.agent-status{font-size:11px;color:var(--muted);margin-top:2px}.msg.assistant{border:1px solid #292929;background:linear-gradient(135deg,#1c1c1c,#111)}
+.source-list{display:grid;gap:5px;margin-top:10px;padding:10px 12px;border:1px solid #393448;border-radius:12px;background:#171620;font-size:12px}.source-list strong{color:#cbbcff;font-size:11px;letter-spacing:.5px}.source-list a{color:#9ee7ee;text-decoration:none;overflow-wrap:anywhere}.source-list a:hover{text-decoration:underline}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes orbPulse{50%{transform:scale(1.07);filter:brightness(1.5)}}
+@media(max-width:720px){.app{display:flex;flex-direction:column;min-height:100dvh}.side{position:sticky;top:0;z-index:5;padding:9px 10px 8px;gap:6px}.brand b{font-size:17px}.brand span{font-size:9px;letter-spacing:1.5px}.nav{display:flex;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{font-size:11px;padding:8px 10px}.main{min-height:0;flex:1}.top{height:42px;padding:0 13px}.content{display:flex;flex-direction:column;padding:12px 10px 22px;gap:12px}.chat{order:0;display:flex;flex-direction:column;min-height:calc(100dvh - 175px)}.agentbar{padding:10px 12px}.orb{width:46px;height:46px;flex-basis:46px}.messages{order:1;flex:1;min-height:180px;max-height:none;padding:13px;gap:10px}.msg{max-width:92%;font-size:14px}.composer{order:2;position:sticky;bottom:0;background:#101010;padding:9px;gap:7px}.composer textarea{min-height:46px;font-size:14px}.send{padding:0 13px}.welcome{order:1;padding:8px 4px}.welcome h1{font-size:30px}.welcome p{font-size:13px;margin:8px 0}.cards{order:2;grid-template-columns:1fr 1fr;gap:8px;margin:0}.card{padding:12px;min-height:94px}.card b{font-size:13px}.card p{font-size:11px}.note{font-size:10px;margin:0 3px}}
 @media(max-width:720px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:2;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:8px}.brand{padding:3px 7px 8px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:8px 10px;font-size:12px}.top{height:52px;padding:0 16px}.content{padding:28px 16px}.cards{grid-template-columns:1fr}.messages{max-height:48vh}}
+
+/* Studio selector: real buttons, not text tabs */
+
+.nav button[data-page="chat"]{--mode:#b39aff}
+.nav button[data-page="content"]{--mode:#55aaff}
+.nav button[data-page="design"]{--mode:#ffd34e}
+.nav button[data-page="character"]{--mode:#d78cff}
+.nav button[data-page="gaming"]{--mode:#4ce0c1}
+.nav button[data-page="workspace"]{--mode:#7bd69a}
+.nav button[data-page="code"]{--mode:#62d7ff}
+
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.nav button.mode-btn{min-width:0;min-height:82px;padding:10px 7px;border:1px solid #292929;border-radius:13px;background:linear-gradient(145deg,#191919,#101010);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#c9c9c9;transition:border-color .2s,background .2s,transform .2s}
+.nav button.mode-btn:hover{transform:translateY(-2px);border-color:#666;background:#202020}
+.nav button.mode-btn.active{border-color:var(--mode);background:linear-gradient(145deg,color-mix(in srgb,var(--mode) 18%,#171717),#101010);color:#fff;box-shadow:inset 0 0 18px color-mix(in srgb,var(--mode) 12%,transparent),0 0 16px color-mix(in srgb,var(--mode) 13%,transparent)}
+.mode-icon{font-size:22px;line-height:1;color:var(--mode)}
+.mode-label{font-size:11px;line-height:1.2;font-weight:650}
+.agentbar{--mode:#a78bfa;--mode2:#45d8e8;--mode3:#f0a2dc}
+.agentbar[data-mode="chat"]{--mode:#b39aff;--mode2:#64e4dc;--mode3:#ff9bd2}
+.agentbar[data-mode="content"]{--mode:#55aaff;--mode2:#eaf5ff;--mode3:#6f8fff}
+.agentbar[data-mode="design"]{--mode:#ffd34e;--mode2:#fff7d6;--mode3:#ff9f43}
+.agentbar[data-mode="character"]{--mode:#d78cff;--mode2:#ff9bcf;--mode3:#8d9dff}
+.agentbar[data-mode="gaming"]{--mode:#4ce0c1;--mode2:#8de8ff;--mode3:#b3ff76}
+.agentbar[data-mode="workspace"]{--mode:#7bd69a;--mode2:#b5f3dd;--mode3:#83b9ff}
+.agentbar[data-mode="code"]{--mode:#62d7ff;--mode2:#9cafff;--mode3:#e5f5ff}
+.orb{isolation:isolate;overflow:visible;background:radial-gradient(circle at 34% 28%,#fff 0 2%,var(--mode2) 4%,transparent 18%),radial-gradient(circle at 68% 70%,var(--mode3),transparent 29%),radial-gradient(circle at 50% 50%,var(--mode) 0 12%,#252533 38%,#09090d 72%);box-shadow:0 0 0 1px color-mix(in srgb,var(--mode) 65%,#fff),0 0 25px color-mix(in srgb,var(--mode) 35%,transparent),inset -8px -9px 16px #000b,inset 5px 5px 15px #fff5}
+.orb:before{inset:-5px;border:2px solid transparent;border-top-color:var(--mode2);border-right-color:var(--mode);box-shadow:0 0 12px color-mix(in srgb,var(--mode) 40%,transparent)}
+.orb:after{inset:7px;border:1px solid var(--mode3);box-shadow:inset 0 0 13px color-mix(in srgb,var(--mode3) 45%,transparent),0 0 12px color-mix(in srgb,var(--mode2) 25%,transparent)}
+.orb-core{width:11px;height:11px;background:radial-gradient(circle at 35% 30%,white,var(--mode2) 48%,var(--mode));box-shadow:0 0 10px 5px color-mix(in srgb,var(--mode2) 55%,transparent),0 0 22px var(--mode)}
+.agentbar.thinking .orb{box-shadow:0 0 0 1px var(--mode),0 0 38px color-mix(in srgb,var(--mode) 70%,transparent),inset -8px -9px 16px #000b,inset 5px 5px 15px #fff8}
+.agent-title{color:var(--mode2)}
+@media(max-width:720px){
+ .side{padding:9px 10px 10px;gap:8px}
+ .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:6px}
+ .nav button.mode-btn{min-height:62px;padding:6px 3px;gap:4px;border-radius:10px;white-space:normal}
+ .mode-icon{font-size:19px}.mode-label{font-size:9px}
+ .brand{padding:3px 5px 5px}
+ .content{padding:13px 10px 20px}
+}
+@media(min-width:721px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* rePOCai preview tile — intentionally disabled until the video studio is built */
+.nav button.repocai-btn,.nav button.repocai-btn:disabled{--mode:#a9e9ff;position:relative;overflow:hidden;isolation:isolate;cursor:not-allowed;opacity:1;color:#f5f7ff;border:1px solid transparent;background:linear-gradient(135deg,#17202b,#171326 55%,#21182b) padding-box,linear-gradient(115deg,#8ce8ff,#a99bff,#f2a9dc,#9de8c7,#8ce8ff) border-box;background-size:100% 100%,240% 240%;animation:repocaiGlow 9s ease-in-out infinite}
+.nav button.repocai-btn:disabled{filter:none}
+.nav button.repocai-btn .mode-icon{color:#c6f4ff;text-shadow:0 0 12px #8ce8ff88}
+.nav button.repocai-btn .mode-label{color:#fff}
+.coming-soon{font-size:8px;line-height:1;letter-spacing:1.1px;font-weight:800;color:#d9d0ff;border:1px solid #c5b5ff66;background:#b5a5ff18;border-radius:20px;padding:3px 6px}
+@keyframes repocaiGlow{0%,100%{background-position:0 0,0% 50%;box-shadow:0 0 0 #9b8cff00}50%{background-position:0 0,100% 50%;box-shadow:0 0 18px #9b8cff22}}
+@media(prefers-reduced-motion:reduce){.nav button.repocai-btn{animation:none}}
+
+
+/* Animated POCai wordmark */
+.brand{position:relative}
+.brand-logo{display:inline-block;font-size:23px!important;letter-spacing:-1.1px!important;font-weight:850;line-height:1.1;background:linear-gradient(105deg,#fff 0%,#c9baff 25%,#7ce7f1 48%,#e2b7ff 70%,#fff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brandShimmer 7s ease-in-out infinite,brandFloat 5s ease-in-out infinite;filter:drop-shadow(0 0 9px #a78bfa35)}
+.brand-logo span{display:inline!important;color:inherit!important;font:inherit!important;letter-spacing:inherit!important;margin:0!important}
+.brand-subtitle{display:block;color:#92909f!important;font-size:10px!important;letter-spacing:2.2px!important;margin-top:5px!important;text-transform:uppercase}
+@keyframes brandShimmer{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@keyframes brandFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.brand-logo{animation:none}}
+
+
+/* POCai conversational shell */
+:root{--violet:#a78bfa;--cyan:#68e2e5;--pink:#ef9bd8}
+.mobilebar{display:none}
+.mobilebar button,.tool-btn{border:1px solid #30303a;background:#17171f;color:#f5f4ff;border-radius:15px;min-width:42px;height:42px;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.mobilebar button:active,.tool-btn:active{transform:scale(.96)}
+.mobilebar .mobile-brand{border:0;background:none;display:block;height:auto;font-weight:850;font-size:22px;letter-spacing:-1px;background-image:linear-gradient(100deg,#fff,#bbaaff,#77e4eb,#f3a5dc);background-clip:text;-webkit-background-clip:text;color:transparent}
+.mobilebar .relink{font-size:10px;letter-spacing:.4px;padding:0 10px;border-color:#6350a2;background:linear-gradient(130deg,#241b3d,#142b36);white-space:nowrap}
+.drawer-shade{display:none}
+.composer{align-items:flex-end}
+.composer-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-wrap{position:relative}
+.tool-pop{display:none;position:absolute;bottom:52px;left:0;z-index:20;min-width:190px;padding:8px;border:1px solid #343444;border-radius:15px;background:#171720;box-shadow:0 14px 40px #0009}
+.tool-pop.open{display:grid;gap:5px;animation:popIn .16s ease-out}
+.tool-pop button{background:transparent;color:#eee;border:0;text-align:left;border-radius:9px;padding:10px;cursor:pointer}
+.tool-pop button:hover{background:#29283a}
+.mode-select{height:42px;max-width:150px;background:#1b1a26;color:#e8e4ff;border:1px solid #4b416a;border-radius:14px;padding:0 10px;outline:none}
+.plus-btn{font-size:22px;color:#c4b5fd;border-color:#51416f;background:linear-gradient(145deg,#251d39,#15151e);box-shadow:inset 0 0 18px #9b7bff16}
+.poc-plus{height:42px;border-radius:14px;padding:0 13px;border:1px solid #64518d;color:#e9dcff;background:linear-gradient(120deg,#29203f,#182b37);font-size:12px;font-weight:750;white-space:nowrap}
+.poc-plus small{opacity:.65;font-weight:500}
+.composer textarea{min-width:0;min-height:46px;max-height:150px;resize:none}
+.send{height:46px;min-width:48px;background:linear-gradient(120deg,#8c72ff,#42cbd9,#d77cce);color:#0c0b12;border-radius:14px}
+.msg{position:relative;animation:bubbleIn .28s cubic-bezier(.2,.8,.2,1) both;line-height:1.6}
+.msg.user{border-radius:19px 19px 5px 19px;background:linear-gradient(135deg,#eeeaff,#d7f4f4);color:#171522}
+.msg.assistant{border-radius:19px 19px 19px 5px}
+.reactions{display:flex;gap:5px;margin:7px 0 0 4px;flex-wrap:wrap}
+.reaction{border:1px solid #353342;background:#191821;color:#d8d4e8;border-radius:20px;padding:4px 8px;font-size:13px;cursor:pointer;transition:.18s}
+.reaction.active{border-color:#a78bfa;background:#302647;transform:translateY(-2px)}
+.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.suggestion{border:1px solid #343342;border-radius:22px;background:#171720;color:#ded9f0;padding:9px 13px;font-size:12px;cursor:pointer}
+.suggestion:hover{border-color:#8c79c6;background:#211d30}
+.welcome h1{max-width:700px}
+.welcome h1 em{font-style:normal;background:linear-gradient(100deg,#c3b3ff,#78e4e8,#f0a4d9);background-clip:text;-webkit-background-clip:text;color:transparent}
+.chat{box-shadow:0 18px 55px #0003}
+.messages{scroll-behavior:smooth}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:720px){
+ .app{display:flex;min-height:100dvh}
+ .side{position:fixed;inset:0 auto 0 0;width:min(300px,84vw);height:100dvh;z-index:40;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:22px 15px;background:#11111a;border-right:1px solid #383447;box-shadow:20px 0 55px #0008}
+ .side.drawer-open{transform:translateX(0)}
+ .drawer-shade.show{display:block;position:fixed;inset:0;z-index:35;background:#0009;backdrop-filter:blur(3px)}
+ .side .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto}
+ .side .nav button.mode-btn{min-height:68px}
+ .side .nav-label,.side .side-foot{display:block}
+ .main{min-height:100dvh;flex:1;padding-bottom:env(safe-area-inset-bottom)}
+ .mobilebar{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid #292833;background:#0c0c11;position:sticky;top:0;z-index:10}
+ .top{height:38px;padding:0 14px}
+ .content{padding:clamp(24px,9vh,90px) 17px 150px;gap:8px;display:flex;flex-direction:column;min-height:calc(100dvh - 100px)}
+ .welcome{order:0;margin-top:auto}
+ .welcome h1{font-size:clamp(29px,8vw,38px);letter-spacing:-1.4px}
+ .welcome p{font-size:14px}
+ .cards{display:none!important}
+ .suggestions{margin:18px 0 24px}
+ .chat{order:1;display:flex;flex-direction:column;min-height:0;border:0;background:transparent;box-shadow:none;overflow:visible}
+ .agentbar{display:none}
+ .messages{padding:4px 0 16px;min-height:0;max-height:none;overflow:visible;display:grid;gap:12px}
+ .msg{max-width:91%;padding:13px 15px;font-size:14px}
+ .composer{position:fixed;z-index:25;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b0b10e8,#11111afc);border-top:1px solid #302d3b;display:flex;flex-direction:column;gap:9px;backdrop-filter:blur(18px)}
+ .composer-tools{width:100%;display:flex;align-items:center;gap:7px}
+ .composer-entry{display:flex;align-items:flex-end;width:100%;gap:8px}
+ .composer textarea{min-height:46px;max-height:120px;border-radius:16px;padding:12px 14px}
+ .mode-select{flex:1;max-width:none;min-width:0}
+ .poc-plus{margin-left:auto}
+ .tool-pop{bottom:50px}
+ .note{display:none}
+}
+@media(min-width:721px){.mobilebar{display:none}.drawer-shade{display:none!important}.composer-entry{display:flex;align-items:flex-end;gap:8px;flex:1}.composer-tools{flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){.msg,.tool-pop.open,.side{animation:none;transition:none}}
+
+.side-section{display:grid;gap:5px}.side-action,.side-link{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#c9c6d4;text-decoration:none;text-align:left;font-size:12px;cursor:pointer}.side-action:hover,.side-link:hover{background:#211e2d;border-color:#383148;color:#fff}.history-list{display:grid;gap:4px;max-height:220px;overflow:auto}.history-empty{padding:7px 12px;color:#777;font-size:11px}.history-item{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;border:0;border-radius:8px;padding:8px 12px;background:#15141b;color:#aaa;font-size:11px;cursor:pointer}.history-item.active,.history-item:hover{background:#29243a;color:#fff}.blockchain-action{border-color:#353047;background:linear-gradient(100deg,#1a1725,#121b20)}.info-overlay{display:none;position:fixed;inset:0;z-index:70;background:#000a;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center}.info-overlay.open{display:flex}.info-card{width:min(540px,100%);max-height:82dvh;overflow:auto;border:1px solid #49415f;border-radius:20px;background:#15141d;padding:22px;box-shadow:0 20px 80px #000a}.info-card h2{margin:0 0 8px;background:linear-gradient(100deg,#c7b6ff,#79e5e8);background-clip:text;-webkit-background-clip:text;color:transparent}.info-card p{color:#b7b3c2;font-size:13px;line-height:1.65}.info-close{float:right;border:1px solid #464052;border-radius:10px;background:#211e2a;color:#fff;padding:7px 10px;cursor:pointer}.info-card a{color:#b9a8ff}@media(max-width:720px){.side{overflow-y:auto;gap:14px}.history-list{max-height:150px}.side-foot{display:block}}
+
+/* POCai appearance controls and accessible theme system */
+.appearance-controls{display:flex;align-items:center;gap:7px}
+.appearance-btn{height:34px;padding:0 10px;border:1px solid #393548;border-radius:12px;background:linear-gradient(135deg,#211d2d,#151821);color:#e8e3fa;font-size:11px;font-weight:650;cursor:pointer;transition:transform .18s ease,border-color .2s ease,background .2s ease}
+.appearance-btn:hover{transform:translateY(-1px);border-color:#8f7bd0}
+.appearance-btn:focus-visible,.nav button:focus-visible,.suggestion:focus-visible{outline:2px solid #9d8aff;outline-offset:3px}
+.shape-btn{min-width:92px}
+body{transition:background-color .24s ease,color .24s ease}
+body[data-shape="soft"]{--shape-card:9px;--shape-control:8px;--shape-bubble:10px}
+body[data-shape="rounded"]{--shape-card:17px;--shape-control:14px;--shape-bubble:19px}
+body[data-shape="sharp"]{--shape-card:5px;--shape-control:5px;--shape-bubble:7px}
+body[data-shape] .card,body[data-shape] .panel,body[data-shape] .chat{border-radius:var(--shape-card)}
+body[data-shape] .appearance-btn,body[data-shape] .tool-btn,body[data-shape] .mode-select,body[data-shape] .send,body[data-shape] .poc-plus,body[data-shape] .composer textarea,body[data-shape] .suggestion{border-radius:var(--shape-control)}
+body[data-shape] .msg{border-radius:var(--shape-bubble)}
+body[data-shape] .nav button.mode-btn{border-radius:var(--shape-card)}
+body[data-theme="light"]{color-scheme:light;--bg:#f4f5fa;--panel:#fff;--panel2:#eef0f7;--line:#dfe1eb;--muted:#666b7b;--text:#202231;--accent:#6654c7;background:#f4f5fa;color:#202231}
+body[data-theme="light"] .side{background:#fff;border-color:#e0e2ec}
+body[data-theme="light"] .top{border-color:#e0e2ec;background:#fafaff}
+body[data-theme="light"] .nav button.mode-btn{background:linear-gradient(145deg,#fff,#f0f1f8);border-color:#e0e2ec;color:#45485a}
+body[data-theme="light"] .nav button.mode-btn:hover{background:#eeedfa;border-color:#bcb3e8}
+body[data-theme="light"] .nav button.mode-btn.active{color:#28213e;background:linear-gradient(145deg,#eee9ff,#f7fbff);border-color:var(--mode)}
+body[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#f0f2f9);border-color:#e0e2ec}
+body[data-theme="light"] .chat{background:#fff;border-color:#dfe1eb}
+body[data-theme="light"] .agentbar{background:radial-gradient(ellipse at 12% 50%,#e8e4fa 0,transparent 55%),#f4f3fa;border-color:#e1deeb}
+body[data-theme="light"] .agent-title{color:#55449b}
+body[data-theme="light"] .agent-status,body[data-theme="light"] .welcome p,body[data-theme="light"] .card p{color:#666b7b}
+body[data-theme="light"] .msg.assistant{background:linear-gradient(135deg,#f4f2fb,#fff);border-color:#e1deeb;color:#262437}
+body[data-theme="light"] .msg.user{background:linear-gradient(135deg,#e6e1ff,#dff7f5);color:#211d35}
+body[data-theme="light"] .composer{background:#fff;border-color:#e0e2ec}
+body[data-theme="light"] .composer textarea{background:#f8f8fc;border-color:#d9dbe7;color:#202231}
+body[data-theme="light"] .tool-btn,body[data-theme="light"] .mode-select,body[data-theme="light"] .suggestion,body[data-theme="light"] .reaction{background:#f0eff8;border-color:#dcd9e9;color:#39334f}
+body[data-theme="light"] .tool-pop{background:#fff;border-color:#dcd9e9;box-shadow:0 14px 40px #25204422}
+body[data-theme="light"] .tool-pop button{color:#39334f}
+body[data-theme="light"] .tool-pop button:hover{background:#f0eff8}
+body[data-theme="light"] .side-action,body[data-theme="light"] .side-link{color:#454356}
+body[data-theme="light"] .side-action:hover,body[data-theme="light"] .side-link:hover{background:#f0eff8;border-color:#ded9ef;color:#211d35}
+body[data-theme="light"] .history-item{background:#f2f2f8;color:#56566a}
+body[data-theme="light"] .history-item.active,body[data-theme="light"] .history-item:hover{background:#e9e4fa;color:#29213f}
+body[data-theme="light"] .info-card{background:#fff;border-color:#dcd9e9}
+body[data-theme="light"] .info-card p{color:#56566a}
+body[data-theme="light"] .info-close{background:#f0eff8;color:#29213f;border-color:#dcd9e9}
+body[data-theme="light"] .note{color:#6b6e7c}
+body[data-theme="light"] .pill{color:#55576a;border-color:#d7d9e4}
+body[data-theme="light"] .mobilebar{background:#fff;border-color:#e0e2ec}
+body[data-theme="light"] .mobilebar button:not(.mobile-brand){background:#f4f3fa;color:#353047;border-color:#dedbea}
+body[data-theme="light"] .side{box-shadow:20px 0 55px #25204422}
+@media(max-width:720px){
+ .appearance-controls{gap:5px}.appearance-btn{height:30px;padding:0 7px;font-size:10px}.shape-btn{min-width:0}
+ body[data-theme="light"] .composer{background:linear-gradient(180deg,#ffffffed,#f7f7fc)}
+}
+@media(prefers-reduced-motion:reduce){body,.appearance-btn{transition:none!important}}
+
+/* POCai Image Creation studio */
+.image-studio{margin:0 0 22px;border:1px solid #3a3450;border-radius:20px;padding:20px;background:radial-gradient(ellipse at 90% 0%,#4b367733,transparent 42%),linear-gradient(145deg,#171522,#101018);box-shadow:0 16px 42px #0003}
+.image-studio h2{margin:0 0 6px;font-size:21px;letter-spacing:-.5px}
+.image-studio .studio-copy{margin:0 0 16px;color:#aaa6bd;font-size:13px}
+.image-prompt{width:100%;min-height:104px;resize:vertical;border:1px solid #39364a;border-radius:13px;padding:13px;background:#0f0e16;color:#f7f4ff;font:inherit;outline:none}
+.image-prompt:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa22}
+.image-presets{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.image-presets button,.image-download{border:1px solid #454057;background:#211e2d;color:#e7e0ff;border-radius:20px;padding:7px 11px;font-size:11px;cursor:pointer;text-decoration:none}
+.image-presets button:hover,.image-download:hover{border-color:#a78bfa}
+.image-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.image-generate{border:0;border-radius:12px;padding:11px 18px;background:linear-gradient(110deg,#9b82ff,#64d9df,#e8a4dc);color:#11101a;font-weight:800;cursor:pointer}
+.image-generate:disabled{opacity:.55;cursor:wait}
+.image-status{font-size:12px;color:#b8b2ca}
+.image-preview{margin-top:16px;display:grid;gap:10px}
+.image-preview img{display:block;width:min(100%,512px);aspect-ratio:1;object-fit:contain;background:#090910;border:1px solid #383348;border-radius:15px}
+.image-footnote{font-size:11px;color:#827e91;margin:10px 0 0}
+body[data-theme="light"] .image-studio{background:linear-gradient(145deg,#fff,#f4f0ff);border-color:#dcd5ee}
+body[data-theme="light"] .image-studio .studio-copy,body[data-theme="light"] .image-status,body[data-theme="light"] .image-footnote{color:#625d73}
+body[data-theme="light"] .image-prompt{background:#fff;color:#252033;border-color:#d9d3e8}
+body[data-theme="light"] .image-presets button,body[data-theme="light"] .image-download{background:#f0ecfa;color:#39304f;border-color:#d8d0ec}
+@media(max-width:720px){.image-studio{padding:15px;margin-bottom:14px}.image-studio h2{font-size:19px}.image-preview img{width:100%}}
+
+/* POCai Aurora identity refresh */
+:root{--bg:#090b14;--panel:#111522;--panel2:#171d2d;--line:#292f46;--muted:#a2a9bd;--text:#f4f5ff;--accent:#a78bfa;--accent2:#58dce8;--accent3:#f1a4d7}
+body{background:radial-gradient(ellipse at 8% -10%,#6348a526,transparent 34%),radial-gradient(ellipse at 92% 0%,#26b5c51a,transparent 30%),var(--bg);background-attachment:fixed}
+.side{background:linear-gradient(180deg,#0e1220f5,#0a0d16f5);border-color:#252b40}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border:1px solid #a78bfa88;border-radius:12px;background:linear-gradient(145deg,#a78bfa28,#58dce81b);color:#d9ceff;font-size:21px;box-shadow:0 0 22px #8d75ff22,inset 0 0 16px #58dce811;animation:brandBreathe 5s ease-in-out infinite}
+.brand-logo{font-size:20px!important;letter-spacing:-1px!important;background:linear-gradient(100deg,#fff 12%,#c9b9ff 55%,#77e7e9 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.brand-logo span{color:inherit}
+.brand-subtitle{color:#a8abc0!important;letter-spacing:2.2px!important}
+.top{background:linear-gradient(90deg,#111525dd,#0d1220dd);border-color:#282f46;backdrop-filter:blur(16px)}
+.card{border-color:#30334d;background:linear-gradient(145deg,#1b2032,#101521);box-shadow:0 10px 28px #0002;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-3px);border-color:#8c7bd1;box-shadow:0 16px 35px #5e4bb522}
+.chat{border-color:#34334f;background:linear-gradient(145deg,#131827,#0e1320);box-shadow:0 16px 42px #0003}
+.agentbar{background:radial-gradient(ellipse at 12% 50%,#7657c52b 0,transparent 56%),radial-gradient(ellipse at 92% 20%,#38c5d31c 0,transparent 40%),#111625;border-color:#30334d}
+.orb{background:radial-gradient(circle at 50% 50%,#fff 0 3%,#b6a3ff 6%,#55448d 22%,#172039 56%,#080b15 74%);box-shadow:0 0 0 1px #a99aff77,0 0 24px #927aff66,inset 0 0 14px #fff5}
+.orb:before{border-color:#a99aff}.orb:after{border-color:#58dce8}
+.orb-core{background:#fff;box-shadow:0 0 12px 5px #a99affaa}
+.nav button.mode-btn{border-color:#2b3045;background:linear-gradient(145deg,#1a2030,#101521)}
+.nav button.mode-btn:hover{border-color:#7567a7;background:linear-gradient(145deg,#25253b,#111827)}
+.nav button.mode-btn.active{box-shadow:inset 0 0 22px color-mix(in srgb,var(--mode) 14%,transparent),0 0 20px color-mix(in srgb,var(--mode) 15%,transparent)}
+.appearance-btn{border-color:#393d58;background:linear-gradient(130deg,#27213c,#17232d);color:#eeeaff}
+.send,.image-generate{background:linear-gradient(105deg,#a78bfa,#67dce7 62%,#f0a4d8);color:#101321;box-shadow:0 7px 22px #8d78ed22}
+.send:hover,.image-generate:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.msg.assistant{border-color:#30334b;background:linear-gradient(135deg,#202238,#121827)}
+.source-list{border-color:#4c4770;background:#171b2b}
+.source-list strong{color:#c9baff}.source-list a{color:#8de4ee}
+.image-studio{border-color:#49416b;background:radial-gradient(ellipse at 90% 0%,#8064d638,transparent 44%),radial-gradient(ellipse at 5% 100%,#36c8d01c,transparent 42%),linear-gradient(145deg,#1b1d31,#101522);box-shadow:0 18px 48px #0004}
+.image-studio h2{background:linear-gradient(100deg,#e4d9ff,#88e6eb);background-clip:text;-webkit-background-clip:text;color:transparent}
+@keyframes brandBreathe{0%,100%{box-shadow:0 0 15px #8d75ff20,inset 0 0 12px #58dce811}50%{box-shadow:0 0 25px #8d75ff44,inset 0 0 17px #58dce822}}
+@keyframes auroraDrift{0%,100%{background-position:0% 0%,100% 0%,0 0}50%{background-position:15% 8%,85% 12%,0 0}}
+@media(prefers-reduced-motion:no-preference){.mode-btn,.appearance-btn,.send,.image-generate{transition:transform .2s ease,filter .2s ease,background .2s ease,border-color .2s ease}}
+body[data-theme="light"]{--bg:#f3f4fb;--panel:#fff;--panel2:#eceefa;--line:#dfe1ef;--muted:#636b83;--text:#24243a;background:radial-gradient(ellipse at 8% -10%,#b5a0ff35,transparent 34%),radial-gradient(ellipse at 92% 0%,#83e3e535,transparent 30%),#f3f4fb}
+body[data-theme="light"] .side{background:linear-gradient(180deg,#ffffffed,#f5f6ffed)}
+body[data-theme="light"] .top{background:#ffffffd9}
+body[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#f1f2fc);border-color:#dfe1ef}
+body[data-theme="light"] .chat{background:linear-gradient(145deg,#fff,#f5f5fd)}
+body[data-theme="light"] .agentbar{background:radial-gradient(ellipse at 12% 50%,#b9a9f53d 0,transparent 56%),#f1f0fb}
+body[data-theme="light"] .nav button.mode-btn{background:linear-gradient(145deg,#fff,#f1f2fc)}
+body[data-theme="light"] .nav button.mode-btn.active{background:linear-gradient(145deg,#eee8ff,#e9fafa)}
+body[data-theme="light"] .msg.assistant{background:linear-gradient(135deg,#f1efff,#fff)}
+body[data-theme="light"] .image-studio{background:radial-gradient(ellipse at 90% 0%,#b7a2ff45,transparent 44%),linear-gradient(145deg,#fff,#f2f3fc)}
+@media(prefers-reduced-motion:reduce){.brand-mark,body{animation:none!important}.card,.mode-btn,.appearance-btn,.send,.image-generate{transition:none!important}}
+
+
+.image-library{margin:16px 0 24px;padding:18px;border:1px solid #33344e;border-radius:18px;background:linear-gradient(145deg,#151b2b,#101522)}
+.image-library h3{margin:0 0 5px;font-size:16px}
+.engine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.engine-card{display:flex;flex-direction:column;gap:6px;min-height:132px;padding:14px;border:1px solid #343951;border-radius:14px;background:linear-gradient(145deg,#20253a,#131927);color:inherit;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.engine-card:hover{transform:translateY(-3px);border-color:#9b89dc;box-shadow:0 12px 28px #7562c222}
+.engine-card strong{font-size:13px}.engine-card small{color:var(--muted);font-size:11px;line-height:1.45}
+.engine-icon{font-size:20px;color:#bcaaff}.engine-tag{align-self:flex-start;margin-top:auto;padding:4px 7px;border-radius:20px;background:#a78bfa20;color:#cdbfff;font-size:9px}
+.engine-current{border-color:#5c527e;background:linear-gradient(145deg,#29223f,#151a29)}
+.image-library-link{display:inline-block;margin-top:12px;color:#8fe5eb;font-size:12px;text-decoration:none}
+.image-library-link:hover{text-decoration:underline}
+body[data-theme="light"] .image-library{background:linear-gradient(145deg,#fff,#f1f2fc);border-color:#dfe1ef}
+body[data-theme="light"] .engine-card{background:linear-gradient(145deg,#fff,#f1f2fc);border-color:#dfe1ef}
+body[data-theme="light"] .engine-current{background:linear-gradient(145deg,#eee8ff,#f1fbfb);border-color:#b8aedb}
+body[data-theme="light"] .engine-tag{color:#51447d}
+@media(max-width:540px){.engine-grid{grid-template-columns:1fr}.engine-card{min-height:110px}}
+
+
+/* POCai Add-ons directory */
+.addons-library{animation:fadeUp .32s ease both}
+.addons-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.addons-heading h3{margin:5px 0;font-size:clamp(20px,3vw,26px);letter-spacing:-.6px}
+.addons-heading .studio-copy{max-width:600px}
+.addon-launch{align-self:flex-start;margin-top:8px;padding:8px 11px;border:1px solid #65558f;border-radius:10px;background:linear-gradient(110deg,#6d5bd0,#327f9b);color:#fff;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:transform .18s,filter .18s}
+.addon-launch:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.addon-launch:focus-visible{outline:2px solid #8de7ef;outline-offset:3px}
+@media(max-width:620px){.addons-library{padding:14px}.addons-library .engine-grid{grid-template-columns:1fr}.addons-heading{display:block}}
+/* Messenger-style bubble actions and animated loading */
+.msg{overflow:visible;transition:transform .2s ease,box-shadow .2s ease;border:1px solid transparent}
+.msg.user{border-color:#b7c5f2aa;background:linear-gradient(135deg,#dcd5ff,#bcecf1 55%,#d5d0ff);color:#171522;box-shadow:0 5px 18px #8f8bff18}
+.msg.assistant{border-color:#51466e;background:linear-gradient(145deg,#211d31,#151821 72%,#17232a);box-shadow:0 6px 22px #8f7bff12}
+.msg-content{white-space:pre-wrap;overflow-wrap:anywhere}
+.message-actions{position:absolute;top:5px;right:5px;z-index:8;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease}
+.msg.user .message-actions{right:auto;left:5px}
+.msg:hover .message-actions,.msg.actions-open .message-actions,.msg.menu-open .message-actions{opacity:1;pointer-events:auto;transform:translateY(0)}
+.message-more{width:29px;height:27px;border:1px solid #7772;border-radius:10px;background:#171522ef;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.message-menu{display:none;position:absolute;top:32px;right:0;width:190px;padding:6px;border:1px solid #51476b;border-radius:13px;background:#171621;box-shadow:0 14px 38px #0009;gap:3px}
+.msg.user .message-menu{right:auto;left:0}.msg.menu-open .message-menu{display:grid;animation:popIn .16s ease-out}
+.message-menu button{border:0;border-radius:8px;padding:9px 10px;background:transparent;color:#eee;text-align:left;font-size:11px;cursor:pointer}.message-menu button:hover{background:#302943;color:#fff}
+.msg.actions-open{box-shadow:0 0 0 1px #a78bfa66,0 8px 28px #a78bfa18}
+.typing-dots{display:inline-flex;gap:5px;align-items:center;margin-left:7px;vertical-align:middle}
+.typing-dots i{width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#bbaaff,#65e3e5);animation:typingBounce .9s ease-in-out infinite}
+.typing-dots i:nth-child(2){animation-delay:.14s}.typing-dots i:nth-child(3){animation-delay:.28s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1;box-shadow:0 0 9px #9f8cff}}
+@media(max-width:720px){.message-more{width:27px;height:25px}.message-menu{width:185px}.msg.user{padding-top:18px}.msg.assistant{padding-top:18px}}
+
+@media(prefers-reduced-motion:reduce){.message-actions,.msg,.typing-dots i{animation:none;transition:none}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="side">
-<div class="brand"><b>PageOfContent</b><span>POC AI · CREATIVE INTELLIGENCE</span></div>
-<div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav">
-<button class="active" data-page="chat">✳ AI Chat</button><button data-page="content">▤ Content Studio</button><button data-page="design">▧ Image & Design</button><button data-page="character">◇ Character Creator</button><button data-page="gaming">▣ Gaming & Anime</button><button data-page="workspace">▦ Personal Workspace</button><button data-page="code">⌘ Website & Code</button>
+<div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><div><b class="brand-logo">POC<span>ai</span></b><span class="brand-subtitle">PageOfContent</span></div></div>
+<div><div class="nav-label">WORKSPACE</div><nav class="nav" id="nav" aria-label="Choose an AI studio">
+<button class="mode-btn active" data-page="chat" aria-pressed="true"><span class="mode-icon">✳</span><span class="mode-label">AI Chat</span></button>
+<button class="mode-btn" data-page="content" aria-pressed="false"><span class="mode-icon">◆</span><span class="mode-label">Content</span></button>
+<button class="mode-btn" data-page="design" aria-pressed="false"><span class="mode-icon">✧</span><span class="mode-label">Image & Design</span></button>
+<button class="mode-btn" data-page="character" aria-pressed="false"><span class="mode-icon">◇</span><span class="mode-label">Character</span></button>
+<button class="mode-btn" data-page="gaming" aria-pressed="false"><span class="mode-icon">▣</span><span class="mode-label">Gaming & Anime</span></button>
+<button class="mode-btn" data-page="workspace" aria-pressed="false"><span class="mode-icon">▦</span><span class="mode-label">Workspace</span></button>
+<button class="mode-btn" data-page="code" aria-pressed="false"><span class="mode-icon">⌘</span><span class="mode-label">Website & Code</span></button>
+<button class="mode-btn" data-page="addons" aria-pressed="false"><span class="mode-icon">✳</span><span class="mode-label">Add-ons</span></button>
+<button class="mode-btn repocai-btn" type="button" disabled aria-disabled="true" aria-label="rePOCai video studio, coming soon"><span class="mode-icon">▶</span><span class="mode-label">rePOCai</span><span class="coming-soon">COMING SOON</span></button>
 </nav></div>
-<div class="side-foot">Independent project · RXstarGaming ecosystem<br>Original content. Respectful and safe use.</div>
+<div class="side-section"><div class="nav-label">YOUR CHATS</div><button class="side-action" type="button" id="newChatBtn">＋ New chat</button><div id="historyList" class="history-list"><div class="history-empty">Your recent chats will appear here.</div></div></div>
+<div class="side-section"><div class="nav-label">EXPLORE</div><button class="side-action" type="button" id="aboutBtn">ⓘ About POCai</button><button class="side-action blockchain-action" type="button" id="blockchainBtn"><span>⛓ Blockchain</span><span class="coming-soon">COMING SOON</span></button></div>
+<div class="side-section"><div class="nav-label">PROJECT & POLICIES</div><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-" target="_blank" rel="noopener">↗ POCai · GitHub</a><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/POCAI-TERMS-AND-POLICIES.md" target="_blank" rel="noopener">▤ POCai Terms & Policies</a>
+<a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/tree/cloudflare-agents-foundation/image-creation" target="_blank" rel="noopener">✧ POCai Image Creation · GitHub</a></div>
+<div class="side-foot">Made by Mohamed Arbi Zammeli<br>PageOfContent · POCai</div>
 </aside>
+<div class="drawer-shade" id="drawerShade"></div>
 <main class="main">
-<header class="top"><small id="crumb">AI Chat / Assistant</small><span class="pill">PREVIEW BUILD</span></header>
+<div class="mobilebar">
+<button type="button" id="menuToggle" aria-label="Open menu">☰</button>
+<div class="mobile-brand">POCai</div>
+<button type="button" class="relink" id="reLink">▶ rePOCai</button>
+</div>
+<header class="top"><small id="crumb">AI Chat / Assistant</small><div class="appearance-controls"><button type="button" class="appearance-btn" id="themeToggle" aria-label="Switch to light appearance" title="Switch appearance">☀ Light</button><button type="button" class="appearance-btn shape-btn" id="shapeToggle" title="Change interface shape" aria-label="Change interface shape">◒ Rounded</button><span class="pill">PREVIEW BUILD</span></div></header>
 <section class="content">
-<div class="welcome" id="welcome"><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Make something<br>worth sharing.</h1><p>One workspace for ideas, content, design, characters, gaming and code. Start with a prompt or choose a studio.</p></div>
+<div class="welcome" id="welcome"><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Hi there.<br>What should we <em>dive into?</em></h1><p>One intelligence. Many ways to create.</p>
+<div class="suggestions" id="suggestions">
+<button class="suggestion" data-prompt="Help me explore a new idea.">✦ For you</button>
+<button class="suggestion" data-prompt="Help me develop an original image concept.">✧ Create a visual</button>
+<button class="suggestion" data-prompt="Help me build a new project from scratch.">⌘ Build an idea</button>
+</div></div>
+<section class="image-studio" id="imageStudio" hidden aria-labelledby="imageStudioTitle">
+<h2 id="imageStudioTitle">✧ POCai Image Creation</h2>
+<p class="studio-copy">Create original fantasy, anime, gaming, illustration, environment, and non-sexual 3D-style artwork.</p>
+<textarea class="image-prompt" id="imagePrompt" maxlength="1500" placeholder="Describe your image… e.g. An ancient floating city above a glowing ocean, cinematic fantasy concept art."></textarea>
+<div class="image-presets" aria-label="Image prompt starters">
+<button type="button" data-image-prompt="An original fantasy kingdom built across floating islands, cinematic environment concept art, intricate architecture, atmospheric clouds.">✦ Fantasy world</button>
+<button type="button" data-image-prompt="An original anime-inspired adventurer character in a dramatic landscape, expressive design, detailed costume, non-explicit.">◇ Anime character</button>
+<button type="button" data-image-prompt="A cinematic open-world gaming environment at golden hour, detailed streets, realistic lighting, high-end game concept art.">▣ Gaming concept</button>
+<button type="button" data-image-prompt="A premium non-sexual 3D render of a futuristic vehicle, studio lighting, detailed materials, clean composition.">◈ 3D render</button>
+</div>
+<div class="image-actions">
+<button class="image-generate" id="generateImageBtn" type="button" disabled>✧ Generate image</button>
+<span class="image-status" id="imageStatus" role="status">Image generation is currently disabled while account usage and billing are reviewed.</span>
+</div>
+<div class="image-preview" id="imagePreview" hidden>
+<img id="generatedImage" alt="Image generated by POCai">
+<div><a class="image-download" id="downloadImage" download="pocai-creation.jpg">↓ Download image</a></div>
+</div>
+<p class="image-footnote">512 × 512 preview · Generated images are shown in this browser and are not saved to a POCai server gallery. Non-explicit creative use only.</p>
+</section>
+<section class="image-library" id="imageLibrary" hidden aria-labelledby="imageLibraryTitle">
+<h3 id="imageLibraryTitle">POCai creative image tools</h3>
+<p class="studio-copy">Explore the non-explicit visual workflows available in this studio.</p>
+<div class="engine-grid">
+<div class="engine-card engine-current"><span class="engine-icon">✳</span><strong>FLUX.1 schnell</strong><small>POCai's connected text-to-image model for original creative concepts.</small><span class="engine-tag">Integrated · Disabled pending billing review</span></div>
+<div class="engine-card"><span class="engine-icon">✦</span><strong>Fantasy & worlds</strong><small>Concept prompts for landscapes, architecture, environments, and imaginative settings.</small><span class="engine-tag">Prompt collection</span></div>
+<div class="engine-card"><span class="engine-icon">◇</span><strong>Characters & illustration</strong><small>Original non-explicit character design, anime-inspired illustration, and visual storytelling.</small><span class="engine-tag">Prompt collection</span></div>
+<div class="engine-card"><span class="engine-icon">◈</span><strong>3D & game concepts</strong><small>Non-sexual 3D-style objects, vehicles, props, and game environment concepts.</small><span class="engine-tag">Prompt collection</span></div>
+</div>
+<p class="image-footnote">Additional model providers will be considered only after reviewing safety, licensing, privacy, hardware requirements, and total cost. Image generation remains disabled until account usage and billing are reviewed.</p>
+<a class="image-library-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/IMAGE-CREATION.md" target="_blank" rel="noopener noreferrer">Read POCai Image Creation guide ↗</a>
+</section>
+<section class="image-library addons-library" id="addonsLibrary" hidden aria-labelledby="addonsTitle">
+  <div class="addons-heading"><div><span class="eyebrow">MODULAR EXTENSIONS</span><h3 id="addonsTitle">POCai Add-ons</h3><p class="studio-copy">A growing collection of focused tools. Each module is clearly labelled by its real integration status.</p></div><span class="engine-tag">DEVELOPMENT PREVIEW</span></div>
+  <div class="engine-grid">
+    <article class="engine-card engine-current"><span class="engine-icon">◈</span><strong>AI Model Hub</strong><small>Browse model families, review licenses and compatibility, and plan safe model connections. No external checkpoints are downloaded or connected in this preview.</small><span class="engine-tag">Directory concept · Not connected</span><button class="addon-launch" type="button" data-launch-mode="design">Open Image & Design</button></article>
+    <article class="engine-card"><span class="engine-icon">⌘</span><strong>Developer Studio</strong><small>Use POCai's existing coding workspace for code explanations, planning, debugging guidance and web-development prompts.</small><span class="engine-tag">Existing workspace</span><button class="addon-launch" type="button" data-launch-mode="code">Open Website & Code</button></article>
+    <article class="engine-card"><span class="engine-icon">✧</span><strong>Theme Studio</strong><small>Explore the existing Aurora identity, dark and light appearance, shape controls, gradients and motion preferences.</small><span class="engine-tag">Existing appearance controls</span><button class="addon-launch" type="button" data-addon-action="theme">Show appearance controls</button></article>
+    <article class="engine-card"><span class="engine-icon">⛨</span><strong>Privacy & Security Lab</strong><small>Learn privacy fundamentals, account safety, defensive security concepts and safe network diagnostics. No anonymous-routing or dark-web proxy is provided.</small><span class="engine-tag">Learning concept · No proxy</span><button class="addon-launch" type="button" data-launch-mode="workspace">Open Workspace</button></article>
+    <article class="engine-card"><span class="engine-icon">⚙</span><strong>API & Integration Desk</strong><small>Plan API connections, inspect request/response formats, and document authentication and permission requirements.</small><span class="engine-tag">Planning tools</span><button class="addon-launch" type="button" data-launch-mode="code">Open Developer Studio</button></article>
+    <article class="engine-card"><span class="engine-icon">◇</span><strong>Compatibility & Safety</strong><small>Every future add-on must pass licensing, privacy, security, age-appropriateness, cost and reliability reviews before activation.</small><span class="engine-tag">Review required</span></article>
+  </div>
+  <p class="image-footnote">Not available in this build: explicit-content generation integrations and dark-web access proxies. No new provider, model download, network tunnel, account connection or paid service is activated by this directory.</p>
+  <a class="image-library-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/ADDONS.md" target="_blank" rel="noopener noreferrer">Read the POCai Add-ons architecture guide ↗</a>
+</section>
 <div class="cards" id="cards">
 <div class="card"><span>✍</span><b>Shape an idea</b><p>Turn a rough thought into a clear plan, post or script.</p></div>
 <div class="card"><span>✧</span><b>Explore a visual</b><p>Develop original image concepts and creative direction.</p></div>
 <div class="card"><span>◇</span><b>Build a character</b><p>Create original fictional characters and worlds.</p></div>
 <div class="card"><span>⌘</span><b>Make a website</b><p>Plan, write and troubleshoot your next web project.</p></div>
 </div>
-<div class="chat">
-<div class="messages" id="messages"><div class="msg">Hey! I'm POC AI. Tell me what you're working on, and I'll help you develop it.</div></div>
-<form class="composer" id="form"><textarea id="prompt" placeholder="Message POC AI…" maxlength="6000" required></textarea><button class="send" id="send">Send ↗</button></form>
+<div class="chat" id="chatPanel">
+<div class="agentbar" id="agentbar" data-mode="chat"><div class="orb" aria-hidden="true"><div class="orb-core"></div></div><div><div class="agent-title">POC AI · INTELLIGENCE CORE</div><div class="agent-status" id="agentstatus">Online · Ready to assist</div></div></div>
+<div class="messages" id="messages"><div class="msg assistant">Hello. I’m POC AI. What are we working on?</div></div>
+<form class="composer" id="form">
+<div class="composer-tools">
+<div class="tool-wrap"><button class="tool-btn plus-btn" type="button" id="plusToggle" aria-label="More actions">＋</button>
+<div class="tool-pop" id="plusMenu">
+<button type="button" data-action="idea">✦ Brainstorm an idea</button>
+<button type="button" data-action="plan">▦ Create a plan</button>
+<button type="button" data-action="summarize">≋ Summarize text</button>
+<button type="button" data-action="attach">↥ Attachments · Coming soon</button>
+</div></div>
+<select class="mode-select" id="modeSelect" aria-label="Choose POC AI studio">
+<option value="chat">✳ AI Chat</option><option value="content">◆ Content</option><option value="design">✧ Image & Design</option><option value="character">◇ Character</option><option value="gaming">▣ Gaming & Anime</option><option value="workspace">▦ Workspace</option><option value="code">⌘ Website & Code</option><option value="addons">✳ Add-ons</option>
+</select>
+<button class="poc-plus" type="button" id="pocPlus">POCai+ <small>· Preview</small></button>
+</div>
+<div class="composer-entry"><textarea id="prompt" placeholder="Ask POCai anything…" maxlength="6000" required></textarea><button class="send" id="send" aria-label="Send message">➤</button></div>
+</form>
 </div>
 <div class="note">AI responses can be inaccurate. Don't share passwords, payment details or sensitive personal information.</div>
 </section>
+<div class="info-overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><div class="info-card"><button class="info-close" type="button" id="infoClose">Close</button><h2 id="infoTitle">About POCai</h2><p><strong>POCai (PageOfContent)</strong> is an evolving creative intelligence workspace bringing AI conversation, content, visual design, character creation, gaming, productivity and coding tools together.</p><p>Our goal is to build a modular, useful platform that grows carefully over time. rePOCai video creation and Blockchain are future concepts, not active services.</p><p><strong>Made by Mohamed Arbi Zammeli.</strong></p><p>AI output may be inaccurate. Review important results before relying on or publishing them.</p><p><a href="https://github.com/RXstarGaming-bot/PageOfContent-" target="_blank" rel="noopener">POCai GitHub</a> · <a href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/POCAI-TERMS-AND-POLICIES.md" target="_blank" rel="noopener">Terms & Policies</a></p></div></div>
 </main>
 </div>
 <script>
-const labels={chat:"AI Chat",content:"Content Studio",design:"Image & Design Studio",character:"Character Creator",gaming:"Gaming & Anime Hub",workspace:"Personal AI Workspace",code:"Website & Code Assistant"};
-const prompts={chat:"You are POC AI, a helpful creative assistant. Be clear, practical, original and respectful.",content:"You are POC AI Content Studio. Help create original titles, descriptions, scripts, posts and content plans.",design:"You are POC AI Design Studio. Help develop original visual concepts, image prompts, layouts and art direction. Do not claim to generate an image unless an image tool is connected.",character:"You are POC AI Character Creator. Help invent original fictional characters, biographies, personalities and worlds.",gaming:"You are POC AI Gaming & Anime guide. Help with gaming and anime discussions, explanations and recommendations. Be clear when information may be outdated.",workspace:"You are POC AI Workspace assistant. Help organize projects, notes, plans and task lists. This preview does not yet save data between sessions.",code:"You are POC AI Website & Code Assistant. Help write, explain and debug HTML, CSS, JavaScript and other code. Explain assumptions."};
+const labels={chat:"AI Chat",content:"Content Studio",design:"Image & Design Studio",character:"Character Creator",gaming:"Gaming & Anime Hub",workspace:"Personal AI Workspace",code:"Website & Code Assistant",addons:"Add-ons & Integrations"};
+const modeQuickStarts={
+ chat:["✦ Explain a tricky topic simply","Explain a topic step by step, with a clear example."],
+ content:["◆ Turn an idea into a post","Help me turn a rough idea into an original, engaging post."],
+ design:["✧ Build a visual direction","Create a visual concept with palette, composition and style."],
+ character:["◇ Create a character profile","Help me create an original character with a backstory and personality."],
+ gaming:["▣ Design a game concept","Help me design an original game loop, world and player goal."],
+ workspace:["▦ Organize my project","Help me organize a project into priorities and manageable tasks."],
+ code:["⌘ Build a small feature","Help me plan and implement a small, responsive website feature."],
+ addons:["✳ Explore POCai add-ons","Help me plan a safe, modular add-on for POCai."]
+};
 let mode="chat";
-const messages=document.querySelector("#messages"),promptBox=document.querySelector("#prompt"),send=document.querySelector("#send");
-document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;mode=b.dataset.page;document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelector("#crumb").textContent=labels[mode]+" / POC AI";document.querySelector("#welcome h1").textContent=labels[mode];document.querySelector("#welcome p").textContent="A focused workspace for "+labels[mode].toLowerCase()+". Ask POC AI to help you get started.";document.querySelector("#cards").classList.toggle("hidden",mode!=="chat");messages.innerHTML='<div class="msg">You are now in '+labels[mode]+'. What would you like to create?</div>';});
-function add(text,who){const el=document.createElement("div");el.className="msg "+who;el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el;}
-document.querySelector("#form").addEventListener("submit",async e=>{e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");promptBox.value="";send.disabled=true;const wait=add("Thinking…","");try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,system:prompts[mode]})});const data=await r.json();wait.textContent=data.reply||data.error||"No response returned."; }catch(err){wait.textContent="Couldn't reach the AI service. Check that the Worker AI binding is configured and try again.";}finally{send.disabled=false;promptBox.focus();}});
+const messages=document.querySelector("#messages"),promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),agentbar=document.querySelector("#agentbar"),agentstatus=document.querySelector("#agentstatus");
+let history=[];
+const HISTORY_KEY="pocai_chat_history_v1";
+let chats=loadChats(),currentChatId=null;
+function loadChats(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]").slice(0,40)}catch(e){return []}}
+function persistChats(){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(chats.slice(0,40)))}catch(e){}}
+function renderHistory(){const list=document.querySelector("#historyList");if(!list)return;list.innerHTML="";if(!chats.length){list.innerHTML='<div class="history-empty">Your recent chats will appear here.</div>';return;}chats.slice().sort((a,b)=>b.updated-a.updated).forEach(c=>{const b=document.createElement("button");b.type="button";b.className="history-item"+(c.id===currentChatId?" active":"");b.textContent=c.title||"New chat";b.title=b.textContent;b.addEventListener("click",()=>restoreChat(c.id));list.append(b);});}
+function saveCurrentChat(){if(!history.length)return;let c=chats.find(x=>x.id===currentChatId);if(!c){currentChatId="c"+Date.now().toString(36);const first=history.find(m=>m.role==="user");c={id:currentChatId,title:first?first.content.slice(0,48):"New chat",messages:[],updated:Date.now()};chats.unshift(c);}c.messages=history.slice(-60);c.updated=Date.now();persistChats();renderHistory();}
+function restoreChat(id){const c=chats.find(x=>x.id===id);if(!c)return;currentChatId=id;history.length=0;history.push(...c.messages);messages.innerHTML="";c.messages.forEach(m=>add(m.content,m.role==="user"?"user":"assistant"));renderHistory();closeDrawer();}
+function newChat(){currentChatId=null;history.length=0;messages.innerHTML="";add("Hello. I’m POCai. What are we working on?","assistant");renderHistory();closeDrawer();}
+function setMode(next){
+ if(!labels[next])return; mode=next;
+ document.querySelectorAll(".nav button[data-page]").forEach(x=>{const active=x.dataset.page===mode;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});
+ document.querySelector("#modeSelect").value=mode;
+ if(agentbar){agentbar.dataset.mode=mode;document.querySelector(".agent-title").textContent="POC AI · "+labels[mode].toUpperCase();agentstatus.textContent="Online · "+labels[mode]+" mode";}
+ document.querySelector("#crumb").textContent=labels[mode]+" / POC AI";
+ document.querySelector("#welcome h1").innerHTML=labels[mode]+"<br><em>What shall we create?</em>";
+ document.querySelector("#welcome p").textContent="A focused space for "+labels[mode].toLowerCase()+". Let's make something useful.";
+ renderModeSuggestions();
+ const imageStudio=document.querySelector("#imageStudio");if(imageStudio)imageStudio.hidden=mode!=="design";
+  const imageLibrary=document.querySelector("#imageLibrary");if(imageLibrary)imageLibrary.hidden=mode!=="design";
+ const addonsLibrary=document.querySelector("#addonsLibrary");if(addonsLibrary)addonsLibrary.hidden=mode!=="addons";
+ const cards=document.querySelector("#cards");if(cards)cards.hidden=mode==="addons";
+ history.length=0;messages.innerHTML="";add("You're now in "+labels[mode]+". What would you like to work on?","assistant");
+}
+document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;setMode(b.dataset.page);closeDrawer();});
+document.querySelector("#modeSelect").addEventListener("change",e=>setMode(e.target.value));
+document.querySelector("#addonsLibrary").addEventListener("click",e=>{
+ const launch=e.target.closest("[data-launch-mode]");
+ if(launch){setMode(launch.dataset.launchMode);closeDrawer();return;}
+ const action=e.target.closest("[data-addon-action]");
+ if(action?.dataset.addonAction==="theme")document.querySelector("#themeToggle").click();
+});
+function add(text,who){
+ const el=document.createElement('div');el.className='msg '+who;
+ const content=document.createElement('div');content.className='msg-content';content.textContent=text;el.append(content);
+ const actions=document.createElement('div');actions.className='message-actions';
+ const more=document.createElement('button');more.type='button';more.className='message-more';more.textContent='⋯';more.setAttribute('aria-label','Message actions');actions.append(more);
+ const menu=document.createElement('div');menu.className='message-menu';
+ [['copy','Copy full chat'],['share','Share as article'],['delete','Delete chat from history']].forEach(([action,label])=>{const button=document.createElement('button');button.type='button';button.dataset.chatAction=action;button.textContent=label;menu.append(button);});
+ actions.append(menu);el.append(actions);messages.append(el);
+ if(who==='assistant'){
+  const bar=document.createElement('div');bar.className='reactions';
+  [['✦','Spark'],['♡','Like'],['😂','Funny'],['🤔','Thinking'],['👏','Bravo']].forEach(([emoji,label])=>{const button=document.createElement('button');button.type='button';button.className='reaction';button.textContent=emoji;button.title=label;button.setAttribute('aria-label',label);button.addEventListener('click',()=>button.classList.toggle('active'));bar.append(button);});
+  el.append(bar);
+ }
+ messages.scrollTop=messages.scrollHeight;return el;
+}
+function getFullChatText(){return 'POCai conversation\n\n'+history.map(m=>(m.role==='user'?'You':'POCai')+':\n'+String(m.content||'')).join('\n\n');}
+async function copyFullChat(){const value=getFullChatText();try{await navigator.clipboard.writeText(value);return true;}catch(error){const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.append(field);field.select();let copied=false;try{copied=document.execCommand('copy');}catch(e){}field.remove();return copied;}}
+async function shareChatAsArticle(){const chat=chats.find(item=>item.id===currentChatId);const title=chat&&chat.title?chat.title:'My POCai conversation';const data={title:title,text:'# '+title+'\n\n'+getFullChatText()};if(navigator.share){await navigator.share(data);return 'shared';}return (await copyFullChat())?'copied':'unavailable';}
+function deleteCurrentChat(){if(!currentChatId){alert('This conversation has not been saved to chat history yet.');return;}if(!confirm('Delete this conversation from your chat history on this device? This cannot be undone.'))return;chats=chats.filter(item=>item.id!==currentChatId);persistChats();currentChatId=null;history.length=0;messages.innerHTML='';add('This chat was removed from your history. Start a new conversation whenever you are ready.','assistant');renderHistory();}
+let messagePressTimer=null;
+messages.addEventListener('pointerdown',event=>{const bubble=event.target.closest('.msg');if(!bubble||event.target.closest('button'))return;messagePressTimer=setTimeout(()=>bubble.classList.add('actions-open'),480);});
+['pointerup','pointercancel','pointerleave'].forEach(type=>messages.addEventListener(type,()=>{clearTimeout(messagePressTimer);messagePressTimer=null;}));
+messages.addEventListener('contextmenu',event=>{const bubble=event.target.closest('.msg');if(!bubble)return;event.preventDefault();bubble.classList.add('actions-open');});
+messages.addEventListener('click',async event=>{const more=event.target.closest('.message-more');if(more){const bubble=more.closest('.msg');messages.querySelectorAll('.msg.menu-open').forEach(item=>item.classList.remove('menu-open'));bubble.classList.toggle('menu-open');return;}const action=event.target.closest('[data-chat-action]');if(!action)return;messages.querySelectorAll('.msg.menu-open').forEach(item=>item.classList.remove('menu-open'));if(action.dataset.chatAction==='copy'){alert((await copyFullChat())?'Full conversation copied.':'Copy is not available in this browser.');}if(action.dataset.chatAction==='share'){try{const result=await shareChatAsArticle();if(result==='copied')alert('Sharing is unavailable here, so the conversation was copied for you to paste into an app.');else if(result==='unavailable')alert('Sharing and copying are unavailable in this browser.');}catch(error){if(error&&error.name!=='AbortError')alert('Could not open the share menu. Please try again.');}}if(action.dataset.chatAction==='delete')deleteCurrentChat();});
+function appendSources(host,sources){
+ if(!Array.isArray(sources)||!sources.length)return;
+ const box=document.createElement("div");box.className="source-list";
+ const heading=document.createElement("strong");heading.textContent="WEB SOURCES";box.append(heading);
+ sources.slice(0,5).forEach((source,index)=>{
+  try{
+   const url=new URL(source.url);
+   if(!["http:","https:"].includes(url.protocol))return;
+   const link=document.createElement("a");link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";
+   link.textContent="["+String(index+1)+"] "+String(source.title||url.hostname).slice(0,180);box.append(link);
+  }catch(e){}
+ });
+ if(box.children.length>1)host.append(box);
+}
+const imagePrompt=document.querySelector("#imagePrompt");
+const imageStatus=document.querySelector("#imageStatus");
+const generateImageBtn=document.querySelector("#generateImageBtn");
+const imagePreview=document.querySelector("#imagePreview");
+const generatedImage=document.querySelector("#generatedImage");
+const downloadImage=document.querySelector("#downloadImage");
+let imageAvailable=false,imageBusy=false,imageObjectUrl=null;
+function syncImageButton(){generateImageBtn.disabled=!imageAvailable||imageBusy;}
+async function refreshImageAvailability(){
+ try{
+  const response=await fetch("/api/health",{cache:"no-store"});
+  const data=await response.json();
+  imageAvailable=Boolean(response.ok&&data.capabilities&&data.capabilities.imageGeneration);
+  syncImageButton();
+  imageStatus.textContent=imageAvailable
+   ?"Ready · FLUX.1 schnell is connected."
+   :"Image creation is switched off in Worker settings. Check the image-generation setting and account usage allowance.";
+ }catch(error){
+  imageAvailable=false;syncImageButton();
+  imageStatus.textContent="Couldn't check image service status. Refresh this page to retry.";
+ }
+}
+refreshImageAvailability();
+document.querySelector("#imageStudio").addEventListener("click",e=>{
+ const preset=e.target.closest("button[data-image-prompt]");
+ if(preset){imagePrompt.value=preset.dataset.imagePrompt;imagePrompt.focus();}
+});
+generateImageBtn.addEventListener("click",async()=>{
+ const prompt=imagePrompt.value.trim();
+ if(!prompt){imageStatus.textContent="Describe your image first.";imagePrompt.focus();return;}
+ imageBusy=true;syncImageButton();imageStatus.textContent="Creating your image. This can take a little while…";imagePreview.hidden=true;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),120000);
+ try{
+  const response=await fetch("/api/image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt}),signal:controller.signal});
+  if(!response.ok){
+   let message="Image generation failed ("+response.status+").";
+   try{const data=await response.json();if(data.error)message=data.error;}catch{}
+   throw new Error(message);
+  }
+  const blob=await response.blob();
+  if(!blob.size)throw new Error("The image service returned an empty file. Please try again.");
+  if(imageObjectUrl)URL.revokeObjectURL(imageObjectUrl);
+  imageObjectUrl=URL.createObjectURL(blob);
+  generatedImage.src=imageObjectUrl;downloadImage.href=imageObjectUrl;imagePreview.hidden=false;
+  imageStatus.textContent="Image created · "+(response.headers.get("x-pocai-image-model")||"POCai Image Creation")+".";
+ }catch(error){
+  imageStatus.textContent=error.name==="AbortError"
+   ?"Image generation took too long. Please try again."
+   :(error.message||"Image generation failed. Please try again.");
+ }finally{
+  clearTimeout(timeout);imageBusy=false;syncImageButton();
+ }
+});
+document.querySelector("#form").addEventListener("submit",async e=>{
+ e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});saveCurrentChat();promptBox.value="";send.disabled=true;
+ if(agentbar){agentbar.classList.add("thinking");agentstatus.textContent="Thinking · processing your message";}
+ const wait=add("POCai is thinking","assistant");const dots=document.createElement("span");dots.className="typing-dots";dots.setAttribute("aria-label","Loading");for(let i=0;i<3;i++)dots.append(document.createElement("i"));wait.querySelector(".msg-content").append(dots);
+ try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,history:history.slice(-12)})});const data=await r.json();if(!r.ok)throw new Error(data.error||"AI request failed ("+r.status+")");const answer=data.reply||"I couldn't form a response. Please try again.";wait.querySelector('.msg-content').textContent=answer;appendSources(wait,data.sources);history.push({role:"assistant",content:answer});saveCurrentChat();}
+ catch(err){wait.querySelector('.msg-content').textContent="I could not reach a working AI response: "+err.message;}
+ finally{if(agentbar){agentbar.classList.remove("thinking");agentstatus.textContent="Online · Ready to assist";}send.disabled=false;promptBox.focus();}
+});
+function renderModeSuggestions(){
+ const host=document.querySelector("#suggestions");
+ const item=modeQuickStarts[mode]||modeQuickStarts.chat;
+ host.innerHTML="";
+ const b=document.createElement("button");b.type="button";b.className="suggestion";b.dataset.prompt=item[1];b.textContent=item[0];host.append(b);
+ const second=document.createElement("button");second.type="button";second.className="suggestion";second.dataset.prompt="Give me three practical ways to improve this idea: ";second.textContent="✧ Improve an idea";host.append(second);
+}
+document.querySelector("#suggestions").addEventListener("click",e=>{const b=e.target.closest(".suggestion");if(!b)return;promptBox.value=b.dataset.prompt;promptBox.focus();});
+const plusMenu=document.querySelector("#plusMenu");
+document.querySelector("#plusToggle").addEventListener("click",()=>plusMenu.classList.toggle("open"));
+plusMenu.addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(!b)return;const templates={idea:"Help me brainstorm five original ideas for ",plan:"Create a practical step-by-step plan for ",summarize:"Please summarize this text: "};if(templates[b.dataset.action]){promptBox.value=templates[b.dataset.action];promptBox.focus();}else{alert("File attachments are planned for a future POC AI update.");}plusMenu.classList.remove("open");});
+document.querySelector("#pocPlus").addEventListener("click",()=>alert("POCai+ is a planned account-based advanced workspace. Account sign-in and its feature controls are not available in this preview yet."));
+document.querySelector("#reLink").addEventListener("click",()=>alert("rePOCai video studio · Coming Soon"));
+const drawer=document.querySelector(".side"),shade=document.querySelector("#drawerShade");
+function openDrawer(){drawer.classList.add("drawer-open");shade.classList.add("show");}
+function closeDrawer(){drawer.classList.remove("drawer-open");shade.classList.remove("show");}
+document.querySelector("#menuToggle").addEventListener("click",openDrawer);shade.addEventListener("click",closeDrawer);
+document.querySelector("#newChatBtn").addEventListener("click",newChat);
+document.querySelector("#aboutBtn").addEventListener("click",()=>{document.querySelector("#infoOverlay").classList.add("open");closeDrawer();});
+document.querySelector("#infoClose").addEventListener("click",()=>document.querySelector("#infoOverlay").classList.remove("open"));
+document.querySelector("#infoOverlay").addEventListener("click",e=>{if(e.target.id==="infoOverlay")e.currentTarget.classList.remove("open")});
+document.querySelector("#blockchainBtn").addEventListener("click",()=>alert("POCai Blockchain is a future concept. No wallet, exchange or crypto transactions are available."));
+renderHistory();
+renderModeSuggestions();
+
+/* Local appearance preferences: no account data or external requests */
+const appearanceKey="pocai_appearance_v1";
+const shapeNames=["soft","rounded","sharp"];
+const shapeLabels={soft:"◌ Soft",rounded:"◒ Rounded",sharp:"▱ Sharp"};
+function loadAppearance(){
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem(appearanceKey)||"{}")}catch(e){}
+ const theme=saved.theme==="light"?"light":"dark";
+ const shape=shapeNames.includes(saved.shape)?saved.shape:"rounded";
+ document.body.dataset.theme=theme;
+ document.body.dataset.shape=shape;
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ if(themeMeta)themeMeta.content=theme==="light"?"#f4f5fa":"#090909";
+ updateAppearanceButtons();
+}
+function saveAppearance(){
+ try{localStorage.setItem(appearanceKey,JSON.stringify({theme:document.body.dataset.theme,shape:document.body.dataset.shape}))}catch(e){}
+}
+function updateAppearanceButtons(){
+ const theme=document.body.dataset.theme||"dark";
+ const themeButton=document.querySelector("#themeToggle");
+ const shapeButton=document.querySelector("#shapeToggle");
+ if(themeButton){themeButton.textContent=theme==="dark"?"☀ Light":"☾ Dark";themeButton.setAttribute("aria-label","Switch to "+(theme==="dark"?"light":"dark")+" appearance");}
+ if(shapeButton){const shape=document.body.dataset.shape||"rounded";shapeButton.textContent=shapeLabels[shape];shapeButton.setAttribute("aria-label","Interface shape: "+shape+". Change shape.");}
+}
+document.querySelector("#themeToggle").addEventListener("click",()=>{
+ document.body.dataset.theme=document.body.dataset.theme==="dark"?"light":"dark";
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ if(themeMeta)themeMeta.content=document.body.dataset.theme==="light"?"#f4f5fa":"#090909";
+ saveAppearance();updateAppearanceButtons();
+});
+document.querySelector("#shapeToggle").addEventListener("click",()=>{
+ const current=shapeNames.indexOf(document.body.dataset.shape||"rounded");
+ document.body.dataset.shape=shapeNames[(current+1)%shapeNames.length];
+ saveAppearance();updateAppearanceButtons();
+});
+loadAppearance();
+
+document.addEventListener("click",e=>{if(!e.target.closest(".tool-wrap"))plusMenu.classList.remove("open");});
 </script>
 </body></html>

@@ -1,4 +1,4 @@
-const DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const DEFAULT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const MODE_PROMPTS = {
   chat: "You are POC AI, a helpful creative assistant. Be clear, practical, original and respectful.",
   content: "You are POC AI Content Studio. Help create original titles, descriptions, scripts, posts and content plans.",

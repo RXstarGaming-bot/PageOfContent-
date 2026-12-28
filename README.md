@@ -55,3 +55,8 @@ Research notes and implementation constraints live in [the technology plan](docs
 ## POCai Image Creation
 
 See [Image Creation documentation](docs/IMAGE-CREATION.md) for the original implementation, supported creative styles, safety boundary, privacy behavior, and Cloudflare model/pricing details. The studio is available through Image & Design in the development UI. Generation is disabled by default until the account's billing and free allowance are reviewed.
+
+
+## POCai visual identity and image engine directory
+
+The development interface now includes a refreshed Aurora visual system with a violet/cyan/pink accent palette, a redesigned POCai brand mark, subtle motion, and light/dark theme support. Image & Design also contains a directory of general-purpose creative engines (ComfyUI, Fooocus, Stable Diffusion WebUI) alongside the integrated FLUX endpoint. Third-party tools are external and their requirements, terms, and costs must be checked independently.

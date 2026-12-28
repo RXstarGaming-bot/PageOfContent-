@@ -27,6 +27,23 @@ test("does not blanket-block neutral adult-topic information", () => {
   assert.match(system, /do not provide explicit sexual content/i);
 });
 
+test("answers neutral adult-industry and platform questions without keyword-only refusal", () => {
+  const system = buildMessages({
+    message: "Explain the history of OnlyFans and Rule34 as online culture topics, without explicit content."
+  })[0].content;
+  assert.match(system, /not automatically disallowed/i);
+  assert.match(system, /Neutral, non-explicit questions/i);
+  assert.match(system, /not by themselves a reason to refuse/i);
+  assert.match(system, /Do not moralize or issue a blanket refusal/i);
+});
+
+test("keeps adult-content access and explicit generation outside the supported scope", () => {
+  const system = buildMessages({ message: "Find explicit adult images." })[0].content;
+  assert.match(system, /do not provide pornography/i);
+  assert.match(system, /links or directions to adult content or services/i);
+  assert.match(system, /Do not sexualize minors/i);
+});
+
 test("selects optional specialist model with a default fallback", () => {
   assert.equal(getModelForMode({ AI_MODEL: "base", AI_MODEL_DESIGN: "visual" }, "design"), "visual");
   assert.equal(getModelForMode({ AI_MODEL: "base" }, "design"), "base");

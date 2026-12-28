@@ -9,6 +9,12 @@ const makeEnv = (overrides = {}) => ({
   ...overrides
 });
 
+const postImage = (body, extraHeaders = {}) => new Request("https://pocai.test/api/image", {
+  method: "POST",
+  headers: { "content-type": "application/json", "cf-connecting-ip": "203.0.113.10", ...extraHeaders },
+  body
+});
+
 const post = (body, extraHeaders = {}) => new Request("https://pocai.test/api/chat", {
   method: "POST",
   headers: {
@@ -123,7 +129,7 @@ test("explicit-content discovery is not sent to the web search provider", async 
 test("image generation remains disabled until explicitly enabled", async () => {
   let imageCalled = false;
   const env = makeEnv({ AI: { run: async () => { imageCalled = true; return { image: "aGVsbG8=" }; } } });
-  const response = await worker.fetch(post(JSON.stringify({ prompt: "A fantasy castle" })), env);
+  const response = await worker.fetch(postImage(JSON.stringify({ prompt: "A fantasy castle" })), env);
   assert.equal(response.status, 503);
   assert.equal((await response.json()).code, "IMAGE_GENERATION_DISABLED");
   assert.equal(imageCalled, false);
@@ -135,7 +141,7 @@ test("enabled image generation returns a generated image", async () => {
     IMAGE_GENERATION_ENABLED: "true",
     AI: { run: async (name, options) => { model = name; assert.equal(options.steps, 4); return { image: "aGVsbG8=" }; } }
   });
-  const response = await worker.fetch(post(JSON.stringify({ prompt: "A floating fantasy city" })), env);
+  const response = await worker.fetch(postImage(JSON.stringify({ prompt: "A floating fantasy city" })), env);
   const data = await response.json();
   assert.equal(response.status, 200);
   assert.equal(data.image, "aGVsbG8=");
@@ -148,7 +154,7 @@ test("explicit image requests are rejected before the image model runs", async (
     IMAGE_GENERATION_ENABLED: "true",
     AI: { run: async () => { imageCalled = true; return { image: "aGVsbG8=" }; } }
   });
-  const response = await worker.fetch(post(JSON.stringify({ prompt: "Rule34 explicit image" })), env);
+  const response = await worker.fetch(postImage(JSON.stringify({ prompt: "Rule34 explicit image" })), env);
   assert.equal(response.status, 400);
   assert.equal((await response.json()).code, "IMAGE_PROMPT_REJECTED");
   assert.equal(imageCalled, false);

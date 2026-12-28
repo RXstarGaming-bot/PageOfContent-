@@ -7,8 +7,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "db:create": "wrangler d1 create pageofcontent-db",
-    "db:init": "wrangler d1 execute pageofcontent-db --remote --file=./schema.sql",
-    "r2:create": "wrangler r2 bucket create pageofcontent-assets"
+    "db:init": "wrangler d1 execute pageofcontent-db --remote --file=./schema.sql"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

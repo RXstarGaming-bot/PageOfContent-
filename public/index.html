@@ -197,6 +197,27 @@ body[data-theme="light"] .side{box-shadow:20px 0 55px #25204422}
 }
 @media(prefers-reduced-motion:reduce){body,.appearance-btn{transition:none!important}}
 
+/* POCai Image Creation studio */
+.image-studio{margin:0 0 22px;border:1px solid #3a3450;border-radius:20px;padding:20px;background:radial-gradient(ellipse at 90% 0%,#4b367733,transparent 42%),linear-gradient(145deg,#171522,#101018);box-shadow:0 16px 42px #0003}
+.image-studio h2{margin:0 0 6px;font-size:21px;letter-spacing:-.5px}
+.image-studio .studio-copy{margin:0 0 16px;color:#aaa6bd;font-size:13px}
+.image-prompt{width:100%;min-height:104px;resize:vertical;border:1px solid #39364a;border-radius:13px;padding:13px;background:#0f0e16;color:#f7f4ff;font:inherit;outline:none}
+.image-prompt:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa22}
+.image-presets{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.image-presets button,.image-download{border:1px solid #454057;background:#211e2d;color:#e7e0ff;border-radius:20px;padding:7px 11px;font-size:11px;cursor:pointer;text-decoration:none}
+.image-presets button:hover,.image-download:hover{border-color:#a78bfa}
+.image-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.image-generate{border:0;border-radius:12px;padding:11px 18px;background:linear-gradient(110deg,#9b82ff,#64d9df,#e8a4dc);color:#11101a;font-weight:800;cursor:pointer}
+.image-generate:disabled{opacity:.55;cursor:wait}
+.image-status{font-size:12px;color:#b8b2ca}
+.image-preview{margin-top:16px;display:grid;gap:10px}
+.image-preview img{display:block;width:min(100%,512px);aspect-ratio:1;object-fit:contain;background:#090910;border:1px solid #383348;border-radius:15px}
+.image-footnote{font-size:11px;color:#827e91;margin:10px 0 0}
+body[data-theme="light"] .image-studio{background:linear-gradient(145deg,#fff,#f4f0ff);border-color:#dcd5ee}
+body[data-theme="light"] .image-studio .studio-copy,body[data-theme="light"] .image-status,body[data-theme="light"] .image-footnote{color:#625d73}
+body[data-theme="light"] .image-prompt{background:#fff;color:#252033;border-color:#d9d3e8}
+body[data-theme="light"] .image-presets button,body[data-theme="light"] .image-download{background:#f0ecfa;color:#39304f;border-color:#d8d0ec}
+@media(max-width:720px){.image-studio{padding:15px;margin-bottom:14px}.image-studio h2{font-size:19px}.image-preview img{width:100%}}
 </style>
 </head>
 <body>
@@ -215,7 +236,8 @@ body[data-theme="light"] .side{box-shadow:20px 0 55px #25204422}
 </nav></div>
 <div class="side-section"><div class="nav-label">YOUR CHATS</div><button class="side-action" type="button" id="newChatBtn">＋ New chat</button><div id="historyList" class="history-list"><div class="history-empty">Your recent chats will appear here.</div></div></div>
 <div class="side-section"><div class="nav-label">EXPLORE</div><button class="side-action" type="button" id="aboutBtn">ⓘ About POCai</button><button class="side-action blockchain-action" type="button" id="blockchainBtn"><span>⛓ Blockchain</span><span class="coming-soon">COMING SOON</span></button></div>
-<div class="side-section"><div class="nav-label">PROJECT & POLICIES</div><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-" target="_blank" rel="noopener">↗ POCai · GitHub</a><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/POCAI-TERMS-AND-POLICIES.md" target="_blank" rel="noopener">▤ POCai Terms & Policies</a></div>
+<div class="side-section"><div class="nav-label">PROJECT & POLICIES</div><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-" target="_blank" rel="noopener">↗ POCai · GitHub</a><a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/POCAI-TERMS-AND-POLICIES.md" target="_blank" rel="noopener">▤ POCai Terms & Policies</a>
+<a class="side-link" href="https://github.com/RXstarGaming-bot/PageOfContent-/blob/cloudflare-agents-foundation/docs/IMAGE-CREATION.md" target="_blank" rel="noopener">✧ POCai Image Creation · GitHub</a></div>
 <div class="side-foot">Made by Mohamed Arbi Zammeli<br>PageOfContent · POCai</div>
 </aside>
 <div class="drawer-shade" id="drawerShade"></div>
@@ -233,13 +255,33 @@ body[data-theme="light"] .side{box-shadow:20px 0 55px #25204422}
 <button class="suggestion" data-prompt="Help me develop an original image concept.">✧ Create a visual</button>
 <button class="suggestion" data-prompt="Help me build a new project from scratch.">⌘ Build an idea</button>
 </div></div>
+<section class="image-studio" id="imageStudio" hidden aria-labelledby="imageStudioTitle">
+<h2 id="imageStudioTitle">✧ POCai Image Creation</h2>
+<p class="studio-copy">Create original fantasy, anime, gaming, illustration, environment, and non-sexual 3D-style artwork.</p>
+<textarea class="image-prompt" id="imagePrompt" maxlength="1500" placeholder="Describe your image… e.g. An ancient floating city above a glowing ocean, cinematic fantasy concept art."></textarea>
+<div class="image-presets" aria-label="Image prompt starters">
+<button type="button" data-image-prompt="An original fantasy kingdom built across floating islands, cinematic environment concept art, intricate architecture, atmospheric clouds.">✦ Fantasy world</button>
+<button type="button" data-image-prompt="An original anime-inspired adventurer character in a dramatic landscape, expressive design, detailed costume, non-explicit.">◇ Anime character</button>
+<button type="button" data-image-prompt="A cinematic open-world gaming environment at golden hour, detailed streets, realistic lighting, high-end game concept art.">▣ Gaming concept</button>
+<button type="button" data-image-prompt="A premium non-sexual 3D render of a futuristic vehicle, studio lighting, detailed materials, clean composition.">◈ 3D render</button>
+</div>
+<div class="image-actions">
+<button class="image-generate" id="generateImageBtn" type="button">✧ Generate image</button>
+<span class="image-status" id="imageStatus" role="status">Image generation is currently disabled while account usage and billing are reviewed.</span>
+</div>
+<div class="image-preview" id="imagePreview" hidden>
+<img id="generatedImage" alt="Image generated by POCai">
+<div><a class="image-download" id="downloadImage" download="pocai-creation.jpg">↓ Download image</a></div>
+</div>
+<p class="image-footnote">512 × 512 preview · Generated images are shown in this browser and are not saved to a POCai server gallery. Non-explicit creative use only.</p>
+</section>
 <div class="cards" id="cards">
 <div class="card"><span>✍</span><b>Shape an idea</b><p>Turn a rough thought into a clear plan, post or script.</p></div>
 <div class="card"><span>✧</span><b>Explore a visual</b><p>Develop original image concepts and creative direction.</p></div>
 <div class="card"><span>◇</span><b>Build a character</b><p>Create original fictional characters and worlds.</p></div>
 <div class="card"><span>⌘</span><b>Make a website</b><p>Plan, write and troubleshoot your next web project.</p></div>
 </div>
-<div class="chat">
+<div class="chat" id="chatPanel">
 <div class="agentbar" id="agentbar" data-mode="chat"><div class="orb" aria-hidden="true"><div class="orb-core"></div></div><div><div class="agent-title">POC AI · INTELLIGENCE CORE</div><div class="agent-status" id="agentstatus">Online · Ready to assist</div></div></div>
 <div class="messages" id="messages"><div class="msg assistant">Hello. I’m POC AI. What are we working on?</div></div>
 <form class="composer" id="form">
@@ -295,6 +337,7 @@ function setMode(next){
  document.querySelector("#welcome h1").innerHTML=labels[mode]+"<br><em>What shall we create?</em>";
  document.querySelector("#welcome p").textContent="A focused space for "+labels[mode].toLowerCase()+". Let's make something useful.";
  renderModeSuggestions();
+ const imageStudio=document.querySelector("#imageStudio");if(imageStudio)imageStudio.hidden=mode!=="design";
  history.length=0;messages.innerHTML="";add("You're now in "+labels[mode]+". What would you like to work on?","assistant");
 }
 document.querySelector("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(!b)return;setMode(b.dataset.page);closeDrawer();});
@@ -322,6 +365,30 @@ function appendSources(host,sources){
  });
  if(box.children.length>1)host.append(box);
 }
+const imagePrompt=document.querySelector("#imagePrompt");
+const imageStatus=document.querySelector("#imageStatus");
+const generateImageBtn=document.querySelector("#generateImageBtn");
+const imagePreview=document.querySelector("#imagePreview");
+const generatedImage=document.querySelector("#generatedImage");
+const downloadImage=document.querySelector("#downloadImage");
+document.querySelector("#imageStudio").addEventListener("click",e=>{
+ const preset=e.target.closest("button[data-image-prompt]");
+ if(preset){imagePrompt.value=preset.dataset.imagePrompt;imagePrompt.focus();}
+});
+generateImageBtn.addEventListener("click",async()=>{
+ const prompt=imagePrompt.value.trim();
+ if(!prompt){imageStatus.textContent="Describe your image first.";imagePrompt.focus();return;}
+ generateImageBtn.disabled=true;imageStatus.textContent="Creating your image…";imagePreview.hidden=true;
+ try{
+  const response=await fetch("/api/image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Image generation failed.");
+  const dataUrl="data:"+(data.mimeType||"image/jpeg")+";base64,"+data.image;
+  generatedImage.src=dataUrl;downloadImage.href=dataUrl;imagePreview.hidden=false;
+  imageStatus.textContent="Image created with "+(data.model||"POCai Image Creation")+".";
+ }catch(error){imageStatus.textContent=error.message;}
+ finally{generateImageBtn.disabled=false;}
+});
 document.querySelector("#form").addEventListener("submit",async e=>{
  e.preventDefault();const text=promptBox.value.trim();if(!text)return;add(text,"user");history.push({role:"user",content:text});saveCurrentChat();promptBox.value="";send.disabled=true;
  if(agentbar){agentbar.classList.add("thinking");agentstatus.textContent="Thinking · processing your message";}

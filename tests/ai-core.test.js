@@ -15,8 +15,16 @@ test("builds one POC identity and avoids duplicating the current message", () =>
     message: "hello"
   });
   assert.equal(messages.length, 2);
-  assert.match(messages[0].content, /one unified creative intelligence product/i);
+  assert.match(messages[0].content, /one unified general-purpose creative intelligence product/i);
   assert.equal(messages[1].content, "hello");
+});
+
+test("does not blanket-block neutral adult-topic information", () => {
+  const system = buildMessages({ message: "Explain the history of adult entertainment as a media industry." })[0].content;
+  assert.match(system, /do not treat a topic keyword.*as automatically disallowed/i);
+  assert.match(system, /neutral, non-explicit factual/i);
+  assert.match(system, /instead of issuing a blanket refusal/i);
+  assert.match(system, /do not provide explicit sexual content/i);
 });
 
 test("selects optional specialist model with a default fallback", () => {

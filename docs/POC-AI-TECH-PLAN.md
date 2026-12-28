@@ -15,7 +15,7 @@ Do not promise unlimited free inference. Keep a free-first default, expose quota
 - Text model: Cloudflare Workers AI through the `AI` binding.
 - Persistence: D1 database is configured; schema and application-level user history still need to be completed.
 - Object storage: deliberately omitted. Do not add R2 unless a genuinely needed feature justifies its cost.
-- Deployment: Cloudflare Git integration; production branch is `cloudflare-agents-foundation`.
+- Git branches: `main` is the repository default/production-intended branch; `cloudflare-agents-foundation` is the active development branch and is currently 20 commits ahead. Do not treat the development branch as production or connect public launch links to its preview URL. Promote changes to `main` only after review, tests, security controls, and a verified production deployment.
 
 The current app is a working prototype, not yet a complete public AI platform. It has chat and mode prompts, but not production authentication, durable user conversations, web search, image generation, or a full tool/agent runtime.
 

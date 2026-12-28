@@ -14,6 +14,15 @@ button,textarea{font:inherit}.app{min-height:100vh;display:grid;grid-template-co
 @media(max-width:720px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;z-index:2;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:8px}.brand{padding:3px 7px 8px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:8px 10px;font-size:12px}.top{height:52px;padding:0 16px}.content{padding:28px 16px}.cards{grid-template-columns:1fr}.messages{max-height:48vh}}
 
 /* Studio selector: real buttons, not text tabs */
+
+.nav button[data-page="chat"]{--mode:#b39aff}
+.nav button[data-page="content"]{--mode:#55aaff}
+.nav button[data-page="design"]{--mode:#ffd34e}
+.nav button[data-page="character"]{--mode:#d78cff}
+.nav button[data-page="gaming"]{--mode:#4ce0c1}
+.nav button[data-page="workspace"]{--mode:#7bd69a}
+.nav button[data-page="code"]{--mode:#62d7ff}
+
 .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .nav button.mode-btn{min-width:0;min-height:82px;padding:10px 7px;border:1px solid #292929;border-radius:13px;background:linear-gradient(145deg,#191919,#101010);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#c9c9c9;transition:border-color .2s,background .2s,transform .2s}
 .nav button.mode-btn:hover{transform:translateY(-2px);border-color:#666;background:#202020}
